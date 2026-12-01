@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KurtAI — Intégration IA, automatisation et agents métier pour PME</title>
+  <meta name="description" content="KurtAI connecte l'IA directement à vos outils et fichiers existants : productivité, automatisation administrative, devis, SAV, RH et pilotage de données pour PME." />
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurt-ai-sales.github.io/kurtai-offre/" />
+  <meta property="og:title" content="KurtAI — Intégration IA &amp; automatisation sur-mesure pour PME" />
+  <meta property="og:description" content="Devis, emails, SAV, RH et tableaux de bord : intégrez l'IA au quotidien sur vos propres comptes, avec des formules claires dès 1 200 € HT." />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22630%22 viewBox=%220 0 1200 630%22%3E%3Crect width=%221200%22 height=%22630%22 fill=%22%231C2430%22/%3E%3Ctext x=%2290%22 y=%22280%22 fill=%22%23FFFFFF%22 font-family=%22Georgia,serif%22 font-size=%2264%22 font-weight=%22600%22%3EKurtAI%3C/text%3E%3Ctext x=%2290%22 y=%22360%22 fill=%22%239CC3B0%22 font-family=%22Arial,sans-serif%22 font-size=%2232%22%3EInt%C3%A9gration IA, automatisation et pilotage pour PME%3C/text%3E%3C/svg%3E" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2210.5%22 fill=%22%231C2430%22/%3E%3Cg transform=%22translate(24.4 24) scale(0.8) translate(-24.25 -24)%22%3E%3Cpath fill=%22%23FFFFFF%22 d=%22M15.5 6 L15.5 42 L7 42 L7 6Z%22/%3E%3Cpath fill=%22%239CC3B0%22 d=%22M41.5 6 L29.5 6 L22.75 12.75 L34.75 12.75ZM15.5 22.5 L25 22.5 L31.75 15.75 L19.75 15.75 L15.5 20ZM15.5 28 L19.75 32.25 L31.75 32.25 L25 25.5 L15.5 25.5ZM29.5 42 L41.5 42 L34.75 35.25 L22.75 35.25Z%22/%3E%3C/g%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,10 +61,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    body.hide-prices .price-block {
-      display: none !important;
-    }
-
     @page {
       size: A4 portrait;
       margin: 10mm;
@@ -88,9 +92,9 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btn-toggle-prices" type="button" class="rounded-[8px] border border-[#1C2430] bg-transparent px-3.5 py-1.5 text-[13px] font-medium text-[#1C2430] transition hover:bg-[#E8F0EC]">
-          Masquer les tarifs
-        </button>
+        <a href="mailto:mathieucurtet@gmail.com?subject=Demande%20d%27%C3%A9change%20d%C3%A9couverte%2020%20min%20%E2%80%94%20KurtAI" class="rounded-[8px] border border-[#1C2430] bg-transparent px-3.5 py-1.5 text-[13px] font-medium text-[#1C2430] transition hover:bg-[#E8F0EC]">
+          Échanger 20 min
+        </a>
         <button onclick="window.print()" type="button" class="rounded-[8px] bg-[#4E7A68] px-4 py-1.5 text-[13px] font-medium text-white transition hover:bg-[#3D6354]">
           Imprimer / PDF
         </button>
@@ -119,9 +123,9 @@
 
       <div class="mt-6 flex flex-wrap gap-3">
         <a href="#packages" class="inline-flex h-[44px] items-center rounded-[8px] bg-[#4E7A68] px-5 text-[14px] font-medium text-white transition hover:bg-[#3D6354]">
-          Découvrir les 4 packages
+          Découvrir les 4 formules
         </a>
-        <a href="#contact" class="inline-flex h-[44px] items-center rounded-[8px] border border-white/40 bg-transparent px-5 text-[14px] font-medium text-white transition hover:bg-white/10">
+        <a href="mailto:mathieucurtet@gmail.com?subject=Demande%20d%27%C3%A9change%20d%C3%A9couverte%2020%20min%20%E2%80%94%20KurtAI&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20%C3%A9changer%2020%20minutes%20sur%20nos%20besoins%20d%27int%C3%A9gration%20IA%20%2F%20automatisation.%0A%0ACordialement%2C" class="inline-flex h-[44px] items-center rounded-[8px] border border-white/40 bg-transparent px-5 text-[14px] font-medium text-white transition hover:bg-white/10">
           Échanger 20 min
         </a>
       </div>
@@ -133,7 +137,7 @@
     <!-- 1. Concrètement, qu'est-ce qu'on intègre dans votre PME ? -->
     <section class="rounded-[12px] border border-[#E3E1DA] bg-white p-6 sm:p-8">
       <span class="inline-block rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">
-        INTÉGRATION IA MULTI-SUJETS EN PME
+        CONCRÈTEMENT DANS VOTRE PME
       </span>
       <h2 class="font-display mt-2 text-[26px] leading-[32px] text-[#1C2430] sm:text-[30px] sm:leading-[36px]">
         Là où l'IA fait gagner des heures chaque semaine à vos équipes
@@ -150,7 +154,7 @@
 
         <div class="rounded-[12px] border border-[#E3E1DA] bg-[#F7F6F2] p-5">
           <div class="font-mono-tag uppercase text-[#3D6354]">02 · AUTOMATISATION ADMIN, SAV &amp; RH</div>
-          <h3 class="font-display mt-2 text-[19px] leading-[26px] text-[#1C2430]">Zéro saisie manuelle entre vos logiciels</h3>
+          <h3 class="font-display mt-2 text-[19px] leading-[26px] text-[#1C2430]">La ressaisie entre vos logiciels, automatisée</h3>
           <p class="mt-1.5 text-[14px] leading-[22px] text-[#3A4656]">
             Lecture automatique des factures PDF, tri et routage des tickets SAV, suivi de dossiers RH ou comptes-rendus de réunions structurés sans copier-coller.
           </p>
@@ -178,16 +182,16 @@
           <strong class="text-[#1C2430]">Approche pragmatique KurtAI :</strong>
           <span class="text-[#3A4656]"> tout est installé sur vos comptes existants, les chiffres sont calculés par programme de façon reproductible et traçable (jamais inventés par l'IA) et vos équipes gardent la main sur chaque validation.</span>
         </div>
-        <span class="font-mono-num text-[14px] text-[#A65A17]">~24 h par mois libérées par équipe</span>
+        <span class="font-mono-tag uppercase text-[#3D6354]">SUR VOS COMPTES · VALIDATION HUMAINE</span>
       </div>
     </section>
 
-    <!-- 2. Les 4 Packages Clairs -->
+    <!-- 2. Les 4 Formules -->
     <section id="packages" class="space-y-4">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span class="inline-block rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">
-            LES 4 PACKAGES PRÉ-PACKAGÉS
+            LES 4 FORMULES
           </span>
           <h2 class="font-display mt-2 text-[26px] leading-[32px] text-[#1C2430] sm:text-[30px] sm:leading-[36px]">
             Une progression simple, adaptée à vos priorités
@@ -197,9 +201,12 @@
       </div>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <!-- Package 1 : Spark -->
-        <article class="flex flex-col justify-between rounded-[12px] border border-[#E3E1DA] bg-white p-6">
+        <!-- Formule 1 : Spark (Recommandé pour démarrer) -->
+        <article class="flex flex-col justify-between rounded-[12px] border-2 border-[#4E7A68] bg-white p-6">
           <div>
+            <div class="mb-2">
+              <span class="inline-block rounded-[6px] bg-[#A65A17] px-2.5 py-1 font-mono-tag uppercase text-white">RECOMMANDÉ POUR DÉMARRER</span>
+            </div>
             <div class="flex items-center justify-between gap-2">
               <span class="rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">DÉCOUVERTE · 2 JOURS</span>
               <span class="font-mono-tag uppercase text-[#5E6978]">BASE SPARK</span>
@@ -208,7 +215,7 @@
             <p class="mt-0.5 text-[14px] text-[#5E6978]">Identifier les meilleurs gains IA et tester sur vos données</p>
 
             <div class="my-4 border-y border-dashed border-[#E3E1DA] py-3">
-              <div class="price-block">
+              <div>
                 <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">FORFAIT FIXE</div>
                 <div class="mt-0.5 flex items-baseline gap-1.5">
                   <span class="font-mono-num text-[32px] leading-[36px] text-[#1C2430]">1 200 €</span>
@@ -230,12 +237,9 @@
           </div>
         </article>
 
-        <!-- Package 2 : Pulse (Recommandé) -->
-        <article class="flex flex-col justify-between rounded-[12px] border-2 border-[#4E7A68] bg-white p-6">
+        <!-- Formule 2 : Pulse -->
+        <article class="flex flex-col justify-between rounded-[12px] border border-[#E3E1DA] bg-white p-6">
           <div>
-            <div class="mb-2">
-              <span class="inline-block rounded-[6px] bg-[#A65A17] px-2.5 py-1 font-mono-tag uppercase text-white">RECOMMANDÉ POUR DÉMARRER</span>
-            </div>
             <div class="flex items-center justify-between gap-2">
               <span class="rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">DATA &amp; REPORTING · 3 JOURS</span>
               <span class="font-mono-tag uppercase text-[#5E6978]">BASE PULSE</span>
@@ -244,7 +248,7 @@
             <p class="mt-0.5 text-[14px] text-[#5E6978]">Vos indicateurs à jour sans ressaisie manuelle sur Excel</p>
 
             <div class="my-4 border-y border-dashed border-[#E3E1DA] py-3">
-              <div class="price-block">
+              <div>
                 <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">À PARTIR DE</div>
                 <div class="mt-0.5 flex items-baseline gap-1.5">
                   <span class="font-mono-num text-[32px] leading-[36px] text-[#1C2430]">1 900 €</span>
@@ -266,7 +270,7 @@
           </div>
         </article>
 
-        <!-- Package 3 : Core -->
+        <!-- Formule 3 : Core -->
         <article class="flex flex-col justify-between rounded-[12px] border border-[#E3E1DA] bg-white p-6">
           <div>
             <div class="flex items-center justify-between gap-2">
@@ -277,7 +281,7 @@
             <p class="mt-0.5 text-[14px] text-[#5E6978]">Déléguer à l'IA vos tâches répétitives du quotidien</p>
 
             <div class="my-4 border-y border-dashed border-[#E3E1DA] py-3">
-              <div class="price-block">
+              <div>
                 <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">À PARTIR DE</div>
                 <div class="mt-0.5 flex items-baseline gap-1.5">
                   <span class="font-mono-num text-[32px] leading-[36px] text-[#1C2430]">3 900 €</span>
@@ -299,7 +303,7 @@
           </div>
         </article>
 
-        <!-- Package 4 : 360 -->
+        <!-- Formule 4 : 360 -->
         <article class="flex flex-col justify-between rounded-[12px] border border-[#E3E1DA] bg-white p-6">
           <div>
             <div class="flex items-center justify-between gap-2">
@@ -310,8 +314,8 @@
             <p class="mt-0.5 text-[14px] text-[#5E6978]">Pilotage chiffré, automatisation métier et formation</p>
 
             <div class="my-4 border-y border-dashed border-[#E3E1DA] py-3">
-              <div class="price-block">
-                <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">À PARTIR DE <span class="ml-1 line-through">AU LIEU DE 7 200 € HT</span></div>
+              <div>
+                <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">À PARTIR DE</div>
                 <div class="mt-0.5 flex items-baseline gap-1.5">
                   <span class="font-mono-num text-[32px] leading-[36px] text-[#1C2430]">6 500 €</span>
                   <span class="text-[13px] text-[#5E6978]">HT</span>
@@ -340,7 +344,7 @@
             <strong class="font-mono-tag uppercase text-[#3D6354]">ACCOMPAGNEMENT &amp; SUIVI OPTIONNEL (SANS ENGAGEMENT)</strong>
             <p class="mt-1">
               <strong>Care Essentiel (190 € HT par mois)</strong> : supervision continue, veille des mises à jour et ajustements courants inclus ·
-              <strong>Care Plus (250 € HT par mois)</strong> : suivi proactif, optimisations régulières et point mensuel de pilotage ·
+              <strong>Care Plus (250 € HT par mois)</strong> : suivi proactif, 2 h d'ajustements mensuels et 1 point de 30 min par mois ·
               <strong>Évolutions à la carte (350 € HT par demi-journée)</strong> sur devis court.
             </p>
           </div>
@@ -381,12 +385,12 @@
             Intervention à Lyon et partout en France (à distance ou sur place).
           </p>
           <div class="mt-3 border-t border-dashed border-[#E3E1DA] pt-3">
-            <a href="mailto:mathieucurtet@gmail.com" class="font-mono-num text-[15px] text-[#1C2430] underline decoration-[#4E7A68]">
+            <a href="mailto:mathieucurtet@gmail.com?subject=Demande%20d%27%C3%A9change%20d%C3%A9couverte%2020%20min%20%E2%80%94%20KurtAI" class="font-mono-num text-[15px] text-[#1C2430] underline decoration-[#4E7A68]">
               mathieucurtet@gmail.com
             </a>
           </div>
-          <p class="mt-2 text-[11px] text-[#5E6978]">
-            Devis valable 30 jours · Acompte 40 % à la commande · Contrat RGPD signé (zéro entraînement sur vos données).
+          <p class="mt-2 text-[11px] leading-[16px] text-[#5E6978]">
+            Devis valable 30 jours · Acompte 40 % à la commande · Contrat RGPD signé (offres API professionnelles dont les conditions excluent l'entraînement sur vos données).
           </p>
         </div>
       </div>
@@ -399,18 +403,36 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -81.2 421.6 92.4" role="img" aria-label="KurtAI" style="height:24px;width:auto;display:block"><title>KurtAI</title><g transform="translate(-17.97 -96.6) scale(2.5667)"><path fill="#1C2430" d="M15 6 L15 42 L7 42 L7 6Z"/><path fill="#4E7A68" d="M41.5 6 L30.5 6 L26.17 10.33 L37.17 10.33ZM35.17 12.33 L24.17 12.33 L19.83 16.67 L30.83 16.67ZM15 23 L24.5 23 L28.83 18.67 L17.83 18.67 L15 21.5ZM15 26.5 L17.83 29.33 L28.83 29.33 L24.5 25 L15 25ZM24.17 35.67 L35.17 35.67 L30.83 31.33 L19.83 31.33ZM30.5 42 L41.5 42 L37.17 37.67 L26.17 37.67Z"/></g><path fill="#1C2430" d="M135.7 -26.1 165.1 -57.2Q167.2 -59.4 167.9 -61.2Q168.5 -63.2 167.8 -64.5Q167.1 -65.9 165.1 -66.5L162.5 -67Q161.8 -67.3 161.4 -67.7Q161.1 -68 161.1 -68.6Q161.1 -69.2 161.6 -69.6Q162.1 -70 163 -70H183.1Q184.1 -70 184.6 -69.6Q185 -69.2 185 -68.6Q185 -68 184.6 -67.7Q184.2 -67.4 183.1 -67Q182 -66.7 180.9 -66.1Q179.8 -65.5 178.3 -64.5Q176.8 -63.4 174.7 -61.5Q172.7 -59.7 169.6 -56.7L137.1 -23.1ZM147.4 -37 158.5 -46.9 181.7 -7.1Q182.8 -5.1 183.9 -4.2Q185 -3.4 186.7 -3.2Q187.7 -2.9 188.1 -2.4Q188.4 -2 188.4 -1.4Q188.4 -0.8 187.9 -0.4Q187.4 0 186.5 0H162Q161.1 0 160.6 -0.4Q160.1 -0.8 160.1 -1.5Q160.1 -2.1 160.4 -2.4Q160.8 -2.8 161.4 -3L164.6 -3.5Q165.5 -3.7 165.6 -4.4Q165.8 -5.2 164.9 -6.8ZM139.8 -5.8Q139.8 -4.9 140.3 -4.4Q140.9 -3.9 141.9 -3.6L145.2 -3Q146 -2.7 146.2 -2.4Q146.6 -2 146.6 -1.4Q146.6 -0.8 146.1 -0.4Q145.7 0 144.7 0H119.8Q118.9 0 118.4 -0.4Q118 -0.8 118 -1.4Q118 -2.6 119.4 -3L122.8 -3.6Q123.9 -3.9 124.5 -4.4Q125 -4.9 125 -5.8V-64.2Q125 -65.1 124.5 -65.6Q123.9 -66.2 122.8 -66.4L119.4 -67Q118 -67.5 118 -68.6Q118 -69.2 118.4 -69.6Q118.9 -70 119.8 -70H145Q146 -70 146.4 -69.6Q146.9 -69.2 146.9 -68.6Q146.9 -67.5 145.5 -67L142.1 -66.4Q141 -66.2 140.4 -65.6Q139.8 -65.1 139.8 -64.2ZM224.6 -4.6V-8.9L224.3 -9.2V-37.8Q224.3 -38.6 224 -39Q223.8 -39.4 223.1 -39.5L220.2 -39.6Q219.6 -39.7 219.3 -40Q219.1 -40.2 219.1 -40.7Q219.1 -41.2 219.4 -41.5Q219.7 -41.9 220.5 -42.2L232.1 -45.8Q233.4 -46.2 234.1 -46.5Q234.8 -46.7 235.5 -46.7Q236.4 -46.7 236.9 -46.1Q237.4 -45.5 237.4 -44.6V-5.7Q237.4 -4.5 237.8 -3.9Q238.2 -3.4 239 -3.1L241.2 -2.7Q241.9 -2.5 242.2 -2.1Q242.5 -1.8 242.5 -1.3Q242.5 -0.7 242.1 -0.4Q241.7 0 240.8 0H228.7Q226.9 0 225.7 -1.3Q224.6 -2.6 224.6 -4.6ZM194.2 -12.9V-37.8Q194.2 -38.6 193.9 -39Q193.7 -39.4 193 -39.5L190.1 -39.6Q189.5 -39.7 189.2 -40Q189 -40.2 189 -40.7Q189 -41.2 189.3 -41.5Q189.6 -41.9 190.4 -42.2L202 -45.8Q203.3 -46.3 204 -46.5Q204.8 -46.7 205.3 -46.7Q206.3 -46.7 206.8 -46.1Q207.4 -45.5 207.4 -44.6V-14.6Q207.4 -10.2 209.4 -8.1Q211.5 -6 214.9 -6Q217.1 -6 219.4 -7Q221.8 -8 224.2 -10.1L226.1 -11.7L227.6 -10.2L225.7 -8.5Q219.9 -3.2 215.4 -1.1Q211 1.1 207.1 1.1Q201.4 1.1 197.8 -2.6Q194.2 -6.2 194.2 -12.9ZM263.9 -25.8Q263.9 -32.8 265.8 -37.5Q267.8 -42.2 271 -44.5Q274.2 -46.9 277.8 -46.9Q282.1 -46.9 284.4 -44.3Q286.7 -41.8 286.7 -37.1Q286.7 -33 284.9 -30.9Q283.1 -28.9 280.3 -28.9Q277.6 -28.9 276.1 -30.4Q274.8 -31.9 274.7 -34.6V-36.4Q274.7 -37.9 274 -38.7Q273.4 -39.5 271.8 -39.5Q270.1 -39.5 268.6 -38Q267.1 -36.5 266.1 -33.5Q265.1 -30.5 265.1 -25.8ZM264.7 -44.5 265.1 -30.8V-5.8Q265.1 -4.8 265.6 -4.2Q266 -3.6 267.1 -3.4L271.7 -2.7Q272.5 -2.6 272.8 -2.2Q273.2 -1.9 273.2 -1.3Q273.2 -0.7 272.7 -0.4Q272.2 0 271.4 0H248.6Q247.8 0 247.3 -0.4Q246.9 -0.7 246.9 -1.3Q246.9 -1.8 247.2 -2.1Q247.5 -2.5 248.2 -2.7L250.5 -3.1Q251.3 -3.4 251.6 -3.9Q252 -4.5 252 -5.6V-37.9Q252 -38.7 251.7 -39.1Q251.5 -39.5 250.8 -39.6L247.8 -39.7Q247.3 -39.8 247 -40.1Q246.7 -40.4 246.7 -40.9Q246.7 -41.4 247.1 -41.7Q247.4 -42 248.2 -42.3L259.7 -45.7Q261.2 -46.2 261.9 -46.4Q262.7 -46.6 263.1 -46.6Q263.8 -46.6 264.2 -46.1Q264.6 -45.6 264.7 -44.5ZM292.7 -42.4 289.4 -43.2Q288.7 -43.4 288.3 -43.7Q288 -44.1 288 -44.5Q288 -45.1 288.4 -45.5Q288.9 -45.8 289.5 -45.8H293.2Q293.9 -45.8 294.5 -46.1Q295.1 -46.4 295.6 -47.1L302.9 -55.6Q303.7 -56.4 304.3 -56.8Q304.9 -57.2 305.6 -57.2Q306.3 -57.2 306.7 -56.8Q307.1 -56.3 307.1 -55.5V-13.1Q307.1 -9.2 308.5 -7.3Q309.9 -5.5 312.5 -5.5Q313.9 -5.5 314.9 -6Q315.9 -6.5 316.5 -7.3Q317.2 -8.1 317.8 -8.9Q318.4 -9.8 319 -10.5Q319.4 -10.7 319.8 -10.4Q320.2 -10.1 320.1 -9.3Q319.7 -6.2 318.1 -4Q316.4 -1.7 313.6 -0.4Q310.9 1 307.2 1Q301 1 297.6 -2.1Q294.2 -5.1 294.2 -11.2V-40.3Q294.2 -41.2 293.8 -41.7Q293.5 -42.2 292.7 -42.4ZM302.4 -42.6 302.6 -45.8H318.3Q319.1 -45.8 319.5 -45.5Q319.9 -45.2 319.9 -44.6Q319.9 -43.8 319.1 -43.2Q318.2 -42.6 316.4 -42.6ZM336.3 -27.8H364L364.2 -24.5H336ZM340.8 -1.4Q340.8 -0.8 340.3 -0.4Q339.9 0 338.9 0H323.1Q322.2 0 321.7 -0.4Q321.3 -0.8 321.3 -1.4Q321.3 -1.9 321.6 -2.2Q321.9 -2.6 322.5 -2.9L324.3 -3.5Q325.8 -4.2 327 -5.6Q328.2 -7.1 329.2 -10.4L345.3 -62Q345.9 -64.1 345.5 -65.2Q345.1 -66.2 343.4 -66.9Q342.4 -67.3 342 -67.7Q341.5 -68 341.5 -68.6Q341.5 -69.3 342 -69.7Q342.5 -70 343.4 -70H365.6Q366.6 -70 367 -69.7Q367.5 -69.3 367.5 -68.6Q367.5 -68 367.1 -67.7Q366.7 -67.2 365.7 -66.9Q364.4 -66.6 364.2 -66Q363.9 -65.4 364.4 -63.9L382.8 -7.2Q383.4 -5.3 384.2 -4.4Q385.1 -3.5 386.6 -3.1Q387.5 -2.8 387.8 -2.4Q388.2 -2 388.2 -1.4Q388.2 -0.8 387.7 -0.4Q387.2 0 386.3 0H364.2Q363.3 0 362.8 -0.4Q362.3 -0.8 362.3 -1.4Q362.3 -2 362.7 -2.3Q363 -2.6 363.8 -2.9L366.4 -3.4Q367.7 -3.8 367.8 -4.5Q367.9 -5.3 367.4 -7L349 -64.4L350.4 -66L333.3 -10.7Q332.6 -8.7 332.9 -7.2Q333.1 -5.9 334.2 -5Q335.3 -4 337.2 -3.4L339.4 -2.9Q340.1 -2.6 340.4 -2.3Q340.8 -2 340.8 -1.4ZM414.6 -5.8Q414.6 -4.9 415.1 -4.4Q415.7 -3.9 416.8 -3.6L420.2 -3Q421.6 -2.6 421.6 -1.4Q421.6 -0.8 421.1 -0.4Q420.7 0 419.8 0H394.6Q393.6 0 393.1 -0.4Q392.7 -0.8 392.7 -1.4Q392.7 -2.6 394.1 -3L397.5 -3.6Q398.6 -3.9 399.2 -4.4Q399.8 -4.9 399.8 -5.8V-64.2Q399.8 -65.1 399.2 -65.6Q398.6 -66.2 397.5 -66.4L394.1 -67Q392.7 -67.5 392.7 -68.6Q392.7 -69.2 393.1 -69.6Q393.6 -70 394.6 -70H419.8Q420.7 -70 421.1 -69.6Q421.6 -69.2 421.6 -68.6Q421.6 -67.5 420.2 -67L416.8 -66.4Q415.7 -66.2 415.1 -65.6Q414.6 -65.1 414.6 -64.2Z"/></svg>
           <span>· Intégration IA, automatisation et agents IA sur-mesure pour PME · Lyon</span>
         </div>
-        <div class="font-mono-tag uppercase text-[#5E6978]">VOS COMPTES · VOS DONNÉES · RÉVERSIBLE</div>
+        <div class="flex items-center gap-4">
+          <button id="btn-open-legal" type="button" class="no-print underline hover:text-[#1C2430]">Mentions légales</button>
+          <span class="font-mono-tag uppercase text-[#5E6978]">VOS COMPTES · VOS DONNÉES · RÉVERSIBLE</span>
+        </div>
       </div>
     </footer>
   </main>
 
+  <!-- Modale discrète Mentions légales -->
+  <div id="legal-modal" class="no-print fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-[12px] border border-[#E3E1DA] bg-white p-6 text-[13px] leading-[20px] text-[#3A4656]">
+      <div class="flex items-center justify-between border-b border-[#E3E1DA] pb-3">
+        <h3 class="font-display text-[19px] text-[#1C2430]">Mentions légales &amp; confidentialité</h3>
+        <button id="btn-close-legal" type="button" class="rounded-[6px] border border-[#E3E1DA] px-2.5 py-1 text-xs font-medium text-[#1C2430]">Fermer ✕</button>
+      </div>
+      <div class="mt-3 space-y-2">
+        <p><strong>Éditeur :</strong> KurtAI — Conseil, intégration IA et automatisation pour PME, basé à Lyon (France). Statut juridique, adresse complète et numéro SIRET communiqués sur chaque devis et contrat.</p>
+        <p><strong>Contact :</strong> <a href="mailto:mathieucurtet@gmail.com" class="underline">mathieucurtet@gmail.com</a></p>
+        <p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p>
+        <p><strong>Données personnelles (RGPD) :</strong> Ce site vitrine ne dépose aucun cookie publicitaire ni traceur tiers. Les échanges par courrier électronique sont utilisés uniquement pour répondre à votre demande commerciale.</p>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const btnPrices = document.getElementById("btn-toggle-prices");
-    let pricesVisible = true;
-    btnPrices?.addEventListener("click", () => {
-      pricesVisible = !pricesVisible;
-      document.body.classList.toggle("hide-prices", !pricesVisible);
-      btnPrices.textContent = pricesVisible ? "Masquer les tarifs" : "Afficher les tarifs";
+    const legalModal = document.getElementById("legal-modal");
+    document.getElementById("btn-open-legal")?.addEventListener("click", () => legalModal?.classList.remove("hidden"));
+    document.getElementById("btn-close-legal")?.addEventListener("click", () => legalModal?.classList.add("hidden"));
+    legalModal?.addEventListener("click", (e) => {
+      if (e.target === legalModal) legalModal.classList.add("hidden");
     });
   </script>
 </body>
