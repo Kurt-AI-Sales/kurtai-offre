@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="fr"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNjRiNzdiNDMzZDdhMDAyMWI4NjE4YjhjYTU3ZTMyZGI5MWUxMTMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxNTEzNDI1MDYwMzQ0NTI3MTAyOCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzQzODRiOTMwMGVmY2JmMmFfa3VydGFpLWNhdGFsb2d1ZS1wYWNrYWdlcy12aXN1ZWwuaHRtbC03NDQifSwiZXhwIjoxNzk2MTQzMjg2LCJpYXQiOjE3OTYxMzk2ODYsImFsZyI6IlJTMjU2In0.Lry-GELSxRAfwkiW4r30fMg6zl3TkXZJqEroBdFgbfRtn-vHudWjNLGRSAkCAet6LhoUeKaEXJXIkgzjtbg2fU66GLbTp0JFUNBReOUT_gVlgJgV9P4OxjqWh8iU3rd8APhYnl5voRJU1BH2eRaVsg-k9iybYkHJA9nOGD-9yrM-ucQSzx5ye-zxOYRcSvdi0RGwU32jhz253Opw0MRdwvZSlIS7D8--55SQheUL1MFa782NP91pih9Qy-546wKHyrFu0iJbep640nsL00FNCrBz5y2cB-L7T5fOivwoSvtxdA3xvEFVp2DGoQHIaUpIoT7vz_3Zcj8GYCRxCkFnug","c_4384b9300efcbf2a_kurtai-catalogue-packages-visuel.html-744")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KurtAI — Solutions Data &amp; Automatisation pour PME</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2210.5%22 fill=%22%231C2430%22/%3E%3Cg transform=%22translate(24.4 24) scale(0.8) translate(-24.25 -24)%22%3E%3Cpath fill=%22%23FFFFFF%22 d=%22M15.5 6 L15.5 42 L7 42 L7 6Z%22/%3E%3Cpath fill=%22%239CC3B0%22 d=%22M41.5 6 L29.5 6 L22.75 12.75 L34.75 12.75ZM15.5 22.5 L25 22.5 L31.75 15.75 L19.75 15.75 L15.5 20ZM15.5 28 L19.75 32.25 L31.75 32.25 L25 25.5 L15.5 25.5ZM29.5 42 L41.5 42 L34.75 35.25 L22.75 35.25Z%22/%3E%3C/g%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-900: #1C2430;
+      --ink-700: #3A4656;
+      --ink-500: #5E6978;
+      --sage-700: #3D6354;
+      --sage-600: #4E7A68;
+      --sage-300: #9CC3B0;
+      --sage-50: #E8F0EC;
+      --copper-700: #A65A17;
+      --copper-50: #F6E9DC;
+      --paper: #F7F6F2;
+      --surface: #FFFFFF;
+      --line: #E3E1DA;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--paper);
+      color: var(--ink-900);
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    .font-display {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .font-mono-tag {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      font-size: 11px;
+      line-height: 16px;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.hide-prices .price-amount-only {
+      display: none !important;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      html, body {
+        background: #F7F6F2 !important;
+        font-size: 11.5px !important;
+        line-height: 16px !important;
+      }
+      header {
+        background-color: #1C2430 !important;
+        color: #FFFFFF !important;
+        border-radius: 10px !important;
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+      }
+      header > div {
+        padding: 16px 18px !important;
+      }
+      header .mb-8 {
+        margin-bottom: 10px !important;
+      }
+      header h1 {
+        font-size: 22px !important;
+        line-height: 26px !important;
+        margin-top: 8px !important;
+      }
+      header p {
+        font-size: 12px !important;
+        line-height: 17px !important;
+        margin-top: 6px !important;
+      }
+      header .mt-6 {
+        display: none !important;
+      }
+      header .mt-10 {
+        margin-top: 12px !important;
+        padding-top: 10px !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+      }
+      header .mt-10 > div {
+        padding: 8px 10px !important;
+      }
+      main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      main > * + * {
+        margin-top: 10px !important;
+      }
+      #section-methode {
+        padding: 12px 14px !important;
+        break-inside: avoid;
+      }
+      #section-methode .mt-6 {
+        margin-top: 10px !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+      }
+      #section-methode .mt-6 > div {
+        padding: 10px !important;
+      }
+      #offres {
+        break-before: page;
+        page-break-before: always;
+      }
+      #packages-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        margin-top: 8px !important;
+      }
+      #packages-grid article {
+        padding: 11px 12px !important;
+        break-inside: avoid;
+      }
+      #packages-grid h3 {
+        font-size: 16px !important;
+        line-height: 20px !important;
+      }
+      #packages-grid .font-mono-num.text-\[32px\] {
+        font-size: 22px !important;
+        line-height: 25px !important;
+      }
+      #packages-grid .my-4 {
+        margin-top: 6px !important;
+        margin-bottom: 6px !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+      }
+      #packages-grid ul {
+        font-size: 11px !important;
+        line-height: 15px !important;
+      }
+      #packages-grid ul > li + li {
+        margin-top: 3px !important;
+      }
+      #packages-grid .mt-5 {
+        margin-top: 8px !important;
+      }
+      #case-study-box {
+        padding: 10px 12px !important;
+        margin-top: 10px !important;
+        break-inside: avoid;
+      }
+      #case-study-box .mt-3 {
+        margin-top: 6px !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+      }
+      #section-care {
+        break-before: page;
+        page-break-before: always;
+        padding: 12px 14px !important;
+      }
+      #care-grid {
+        margin-top: 10px !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+      }
+      #care-grid > div {
+        padding: 10px !important;
+      }
+      #qui-sommes-nous {
+        padding: 12px 14px !important;
+        break-inside: avoid;
+      }
+      #qui-sommes-nous > div {
+        display: grid !important;
+        grid-template-columns: 7fr 5fr !important;
+        gap: 10px !important;
+      }
+      #section-conditions {
+        padding: 12px 14px !important;
+        break-inside: avoid;
+      }
+      #section-conditions ul {
+        font-size: 11px !important;
+        line-height: 15px !important;
+      }
+      details > p {
+        display: block !important;
+      }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mb-2{margin-bottom:0.5rem}.ml-1{margin-left:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-5{margin-top:1.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-4{height:1rem}.h-5{height:1.25rem}.h-\[44px\]{height:44px}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-5{width:1.25rem}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-\[68ch\]{max-width:68ch}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-1\.5{gap:0.375rem}.space-y-12 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.rounded-\[12px\]{border-radius:12px}.rounded-\[6px\]{border-radius:6px}.rounded-\[8px\]{border-radius:8px}.rounded{border-radius:0.25rem}.border{border-width:1px}.border-2{border-width:2px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#1C2430\]{--tw-border-opacity:1;border-color:rgb(28 36 48 / var(--tw-border-opacity, 1))}.border-\[\#4E7A68\]{--tw-border-opacity:1;border-color:rgb(78 122 104 / var(--tw-border-opacity, 1))}.border-\[\#E3E1DA\]{--tw-border-opacity:1;border-color:rgb(227 225 218 / var(--tw-border-opacity, 1))}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/40{border-color:rgb(255 255 255 / 0.4)}.bg-\[\#1C2430\]{--tw-bg-opacity:1;background-color:rgb(28 36 48 / var(--tw-bg-opacity, 1))}.bg-\[\#4E7A68\]{--tw-bg-opacity:1;background-color:rgb(78 122 104 / var(--tw-bg-opacity, 1))}.bg-\[\#E8F0EC\]{--tw-bg-opacity:1;background-color:rgb(232 240 236 / var(--tw-bg-opacity, 1))}.bg-\[\#E8F0EC\]\/45{background-color:rgb(232 240 236 / 0.45)}.bg-\[\#F7F6F2\]{--tw-bg-opacity:1;background-color:rgb(247 246 242 / var(--tw-bg-opacity, 1))}.bg-\[\#F7F6F2\]\/95{background-color:rgb(247 246 242 / 0.95)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-\[\#A65A17\]{--tw-bg-opacity:1;background-color:rgb(166 90 23 / var(--tw-bg-opacity, 1))}.p-0\.5{padding:0.125rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[19px\]{font-size:19px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-\[32px\]{font-size:32px}.text-\[10px\]{font-size:10px}.text-\[21px\]{font-size:21px}.text-\[24px\]{font-size:24px}.text-\[9px\]{font-size:9px}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[16px\]{line-height:16px}.leading-\[18px\]{line-height:18px}.leading-\[20px\]{line-height:20px}.leading-\[22px\]{line-height:22px}.leading-\[26px\]{line-height:26px}.leading-\[28px\]{line-height:28px}.leading-\[32px\]{line-height:32px}.leading-\[38px\]{line-height:38px}.leading-\[30px\]{line-height:30px}.leading-\[36px\]{line-height:36px}.text-\[\#1C2430\]{--tw-text-opacity:1;color:rgb(28 36 48 / var(--tw-text-opacity, 1))}.text-\[\#3A4656\]{--tw-text-opacity:1;color:rgb(58 70 86 / var(--tw-text-opacity, 1))}.text-\[\#3D6354\]{--tw-text-opacity:1;color:rgb(61 99 84 / var(--tw-text-opacity, 1))}.text-\[\#5E6978\]{--tw-text-opacity:1;color:rgb(94 105 120 / var(--tw-text-opacity, 1))}.text-\[\#9CC3B0\]{--tw-text-opacity:1;color:rgb(156 195 176 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#4E7A68\]{--tw-text-opacity:1;color:rgb(78 122 104 / var(--tw-text-opacity, 1))}.text-\[\#A65A17\]{--tw-text-opacity:1;color:rgb(166 90 23 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.decoration-\[\#4E7A68\]{-webkit-text-decoration-color:#4E7A68;text-decoration-color:#4E7A68}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-\[\#E8F0EC\] *::selection{--tw-bg-opacity:1;background-color:rgb(232 240 236 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#1C2430\] *::selection{--tw-text-opacity:1;color:rgb(28 36 48 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#E8F0EC\]::selection{--tw-bg-opacity:1;background-color:rgb(232 240 236 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#1C2430\]::selection{--tw-text-opacity:1;color:rgb(28 36 48 / var(--tw-text-opacity, 1))}.hover\:bg-\[\#3D6354\]:hover{--tw-bg-opacity:1;background-color:rgb(61 99 84 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E8F0EC\]:hover{--tw-bg-opacity:1;background-color:rgb(232 240 236 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:text-\[30px\]{font-size:30px}.sm\:text-\[42px\]{font-size:42px}.sm\:leading-\[36px\]{line-height:36px}.sm\:leading-\[48px\]{line-height:48px}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:items-center{align-items:center}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-2{margin-bottom:0.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-4{height:1rem}.h-5{height:1.25rem}.h-\[44px\]{height:44px}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-5{width:1.25rem}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-\[68ch\]{max-width:68ch}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-12 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.rounded{border-radius:0.25rem}.rounded-\[12px\]{border-radius:12px}.rounded-\[6px\]{border-radius:6px}.rounded-\[8px\]{border-radius:8px}.border{border-width:1px}.border-2{border-width:2px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#1C2430\]{--tw-border-opacity:1;border-color:rgb(28 36 48 / var(--tw-border-opacity, 1))}.border-\[\#4E7A68\]{--tw-border-opacity:1;border-color:rgb(78 122 104 / var(--tw-border-opacity, 1))}.border-\[\#E3E1DA\]{--tw-border-opacity:1;border-color:rgb(227 225 218 / var(--tw-border-opacity, 1))}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/40{border-color:rgb(255 255 255 / 0.4)}.bg-\[\#1C2430\]{--tw-bg-opacity:1;background-color:rgb(28 36 48 / var(--tw-bg-opacity, 1))}.bg-\[\#4E7A68\]{--tw-bg-opacity:1;background-color:rgb(78 122 104 / var(--tw-bg-opacity, 1))}.bg-\[\#A65A17\]{--tw-bg-opacity:1;background-color:rgb(166 90 23 / var(--tw-bg-opacity, 1))}.bg-\[\#E8F0EC\]{--tw-bg-opacity:1;background-color:rgb(232 240 236 / var(--tw-bg-opacity, 1))}.bg-\[\#E8F0EC\]\/45{background-color:rgb(232 240 236 / 0.45)}.bg-\[\#F7F6F2\]{--tw-bg-opacity:1;background-color:rgb(247 246 242 / var(--tw-bg-opacity, 1))}.bg-\[\#F7F6F2\]\/95{background-color:rgb(247 246 242 / 0.95)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.p-0\.5{padding:0.125rem}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[19px\]{font-size:19px}.text-\[20px\]{font-size:20px}.text-\[21px\]{font-size:21px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[26px\]{font-size:26px}.text-\[32px\]{font-size:32px}.text-\[9px\]{font-size:9px}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[16px\]{line-height:16px}.leading-\[18px\]{line-height:18px}.leading-\[20px\]{line-height:20px}.leading-\[22px\]{line-height:22px}.leading-\[26px\]{line-height:26px}.leading-\[28px\]{line-height:28px}.leading-\[30px\]{line-height:30px}.leading-\[32px\]{line-height:32px}.leading-\[36px\]{line-height:36px}.leading-\[38px\]{line-height:38px}.text-\[\#1C2430\]{--tw-text-opacity:1;color:rgb(28 36 48 / var(--tw-text-opacity, 1))}.text-\[\#3A4656\]{--tw-text-opacity:1;color:rgb(58 70 86 / var(--tw-text-opacity, 1))}.text-\[\#3D6354\]{--tw-text-opacity:1;color:rgb(61 99 84 / var(--tw-text-opacity, 1))}.text-\[\#4E7A68\]{--tw-text-opacity:1;color:rgb(78 122 104 / var(--tw-text-opacity, 1))}.text-\[\#5E6978\]{--tw-text-opacity:1;color:rgb(94 105 120 / var(--tw-text-opacity, 1))}.text-\[\#9CC3B0\]{--tw-text-opacity:1;color:rgb(156 195 176 / var(--tw-text-opacity, 1))}.text-\[\#A65A17\]{--tw-text-opacity:1;color:rgb(166 90 23 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.decoration-\[\#4E7A68\]{-webkit-text-decoration-color:#4E7A68;text-decoration-color:#4E7A68}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-\[\#E8F0EC\] *::selection{--tw-bg-opacity:1;background-color:rgb(232 240 236 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#1C2430\] *::selection{--tw-text-opacity:1;color:rgb(28 36 48 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#E8F0EC\]::selection{--tw-bg-opacity:1;background-color:rgb(232 240 236 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#1C2430\]::selection{--tw-text-opacity:1;color:rgb(28 36 48 / var(--tw-text-opacity, 1))}.hover\:bg-\[\#3D6354\]:hover{--tw-bg-opacity:1;background-color:rgb(61 99 84 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E8F0EC\]:hover{--tw-bg-opacity:1;background-color:rgb(232 240 236 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:text-\[30px\]{font-size:30px}.sm\:text-\[42px\]{font-size:42px}.sm\:leading-\[36px\]{line-height:36px}.sm\:leading-\[48px\]{line-height:48px}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:items-center{align-items:center}}</style></head>
+<body class="min-h-screen antialiased selection:bg-[#E8F0EC] selection:text-[#1C2430]">
+
+  <!-- Barre supérieure -->
+  <nav class="no-print sticky top-0 z-30 border-b border-[#E3E1DA] bg-[#F7F6F2]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-4 py-1">
+        <a href="#top" aria-label="KurtAI — accueil" class="block shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -81.2 421.6 92.4" role="img" aria-label="KurtAI" style="height:30px;width:auto;display:block"><title>KurtAI</title><g transform="translate(-17.97 -96.6) scale(2.5667)"><path fill="#1C2430" d="M15 6 L15 42 L7 42 L7 6Z"></path><path fill="#4E7A68" d="M41.5 6 L30.5 6 L26.17 10.33 L37.17 10.33ZM35.17 12.33 L24.17 12.33 L19.83 16.67 L30.83 16.67ZM15 23 L24.5 23 L28.83 18.67 L17.83 18.67 L15 21.5ZM15 26.5 L17.83 29.33 L28.83 29.33 L24.5 25 L15 25ZM24.17 35.67 L35.17 35.67 L30.83 31.33 L19.83 31.33ZM30.5 42 L41.5 42 L37.17 37.67 L26.17 37.67Z"></path></g><path fill="#1C2430" d="M135.7 -26.1 165.1 -57.2Q167.2 -59.4 167.9 -61.2Q168.5 -63.2 167.8 -64.5Q167.1 -65.9 165.1 -66.5L162.5 -67Q161.8 -67.3 161.4 -67.7Q161.1 -68 161.1 -68.6Q161.1 -69.2 161.6 -69.6Q162.1 -70 163 -70H183.1Q184.1 -70 184.6 -69.6Q185 -69.2 185 -68.6Q185 -68 184.6 -67.7Q184.2 -67.4 183.1 -67Q182 -66.7 180.9 -66.1Q179.8 -65.5 178.3 -64.5Q176.8 -63.4 174.7 -61.5Q172.7 -59.7 169.6 -56.7L137.1 -23.1ZM147.4 -37 158.5 -46.9 181.7 -7.1Q182.8 -5.1 183.9 -4.2Q185 -3.4 186.7 -3.2Q187.7 -2.9 188.1 -2.4Q188.4 -2 188.4 -1.4Q188.4 -0.8 187.9 -0.4Q187.4 0 186.5 0H162Q161.1 0 160.6 -0.4Q160.1 -0.8 160.1 -1.5Q160.1 -2.1 160.4 -2.4Q160.8 -2.8 161.4 -3L164.6 -3.5Q165.5 -3.7 165.6 -4.4Q165.8 -5.2 164.9 -6.8ZM139.8 -5.8Q139.8 -4.9 140.3 -4.4Q140.9 -3.9 141.9 -3.6L145.2 -3Q146 -2.7 146.2 -2.4Q146.6 -2 146.6 -1.4Q146.6 -0.8 146.1 -0.4Q145.7 0 144.7 0H119.8Q118.9 0 118.4 -0.4Q118 -0.8 118 -1.4Q118 -2.6 119.4 -3L122.8 -3.6Q123.9 -3.9 124.5 -4.4Q125 -4.9 125 -5.8V-64.2Q125 -65.1 124.5 -65.6Q123.9 -66.2 122.8 -66.4L119.4 -67Q118 -67.5 118 -68.6Q118 -69.2 118.4 -69.6Q118.9 -70 119.8 -70H145Q146 -70 146.4 -69.6Q146.9 -69.2 146.9 -68.6Q146.9 -67.5 145.5 -67L142.1 -66.4Q141 -66.2 140.4 -65.6Q139.8 -65.1 139.8 -64.2ZM224.6 -4.6V-8.9L224.3 -9.2V-37.8Q224.3 -38.6 224 -39Q223.8 -39.4 223.1 -39.5L220.2 -39.6Q219.6 -39.7 219.3 -40Q219.1 -40.2 219.1 -40.7Q219.1 -41.2 219.4 -41.5Q219.7 -41.9 220.5 -42.2L232.1 -45.8Q233.4 -46.2 234.1 -46.5Q234.8 -46.7 235.5 -46.7Q236.4 -46.7 236.9 -46.1Q237.4 -45.5 237.4 -44.6V-5.7Q237.4 -4.5 237.8 -3.9Q238.2 -3.4 239 -3.1L241.2 -2.7Q241.9 -2.5 242.2 -2.1Q242.5 -1.8 242.5 -1.3Q242.5 -0.7 242.1 -0.4Q241.7 0 240.8 0H228.7Q226.9 0 225.7 -1.3Q224.6 -2.6 224.6 -4.6ZM194.2 -12.9V-37.8Q194.2 -38.6 193.9 -39Q193.7 -39.4 193 -39.5L190.1 -39.6Q189.5 -39.7 189.2 -40Q189 -40.2 189 -40.7Q189 -41.2 189.3 -41.5Q189.6 -41.9 190.4 -42.2L202 -45.8Q203.3 -46.3 204 -46.5Q204.8 -46.7 205.3 -46.7Q206.3 -46.7 206.8 -46.1Q207.4 -45.5 207.4 -44.6V-14.6Q207.4 -10.2 209.4 -8.1Q211.5 -6 214.9 -6Q217.1 -6 219.4 -7Q221.8 -8 224.2 -10.1L226.1 -11.7L227.6 -10.2L225.7 -8.5Q219.9 -3.2 215.4 -1.1Q211 1.1 207.1 1.1Q201.4 1.1 197.8 -2.6Q194.2 -6.2 194.2 -12.9ZM263.9 -25.8Q263.9 -32.8 265.8 -37.5Q267.8 -42.2 271 -44.5Q274.2 -46.9 277.8 -46.9Q282.1 -46.9 284.4 -44.3Q286.7 -41.8 286.7 -37.1Q286.7 -33 284.9 -30.9Q283.1 -28.9 280.3 -28.9Q277.6 -28.9 276.1 -30.4Q274.8 -31.9 274.7 -34.6V-36.4Q274.7 -37.9 274 -38.7Q273.4 -39.5 271.8 -39.5Q270.1 -39.5 268.6 -38Q267.1 -36.5 266.1 -33.5Q265.1 -30.5 265.1 -25.8ZM264.7 -44.5 265.1 -30.8V-5.8Q265.1 -4.8 265.6 -4.2Q266 -3.6 267.1 -3.4L271.7 -2.7Q272.5 -2.6 272.8 -2.2Q273.2 -1.9 273.2 -1.3Q273.2 -0.7 272.7 -0.4Q272.2 0 271.4 0H248.6Q247.8 0 247.3 -0.4Q246.9 -0.7 246.9 -1.3Q246.9 -1.8 247.2 -2.1Q247.5 -2.5 248.2 -2.7L250.5 -3.1Q251.3 -3.4 251.6 -3.9Q252 -4.5 252 -5.6V-37.9Q252 -38.7 251.7 -39.1Q251.5 -39.5 250.8 -39.6L247.8 -39.7Q247.3 -39.8 247 -40.1Q246.7 -40.4 246.7 -40.9Q246.7 -41.4 247.1 -41.7Q247.4 -42 248.2 -42.3L259.7 -45.7Q261.2 -46.2 261.9 -46.4Q262.7 -46.6 263.1 -46.6Q263.8 -46.6 264.2 -46.1Q264.6 -45.6 264.7 -44.5ZM292.7 -42.4 289.4 -43.2Q288.7 -43.4 288.3 -43.7Q288 -44.1 288 -44.5Q288 -45.1 288.4 -45.5Q288.9 -45.8 289.5 -45.8H293.2Q293.9 -45.8 294.5 -46.1Q295.1 -46.4 295.6 -47.1L302.9 -55.6Q303.7 -56.4 304.3 -56.8Q304.9 -57.2 305.6 -57.2Q306.3 -57.2 306.7 -56.8Q307.1 -56.3 307.1 -55.5V-13.1Q307.1 -9.2 308.5 -7.3Q309.9 -5.5 312.5 -5.5Q313.9 -5.5 314.9 -6Q315.9 -6.5 316.5 -7.3Q317.2 -8.1 317.8 -8.9Q318.4 -9.8 319 -10.5Q319.4 -10.7 319.8 -10.4Q320.2 -10.1 320.1 -9.3Q319.7 -6.2 318.1 -4Q316.4 -1.7 313.6 -0.4Q310.9 1 307.2 1Q301 1 297.6 -2.1Q294.2 -5.1 294.2 -11.2V-40.3Q294.2 -41.2 293.8 -41.7Q293.5 -42.2 292.7 -42.4ZM302.4 -42.6 302.6 -45.8H318.3Q319.1 -45.8 319.5 -45.5Q319.9 -45.2 319.9 -44.6Q319.9 -43.8 319.1 -43.2Q318.2 -42.6 316.4 -42.6ZM336.3 -27.8H364L364.2 -24.5H336ZM340.8 -1.4Q340.8 -0.8 340.3 -0.4Q339.9 0 338.9 0H323.1Q322.2 0 321.7 -0.4Q321.3 -0.8 321.3 -1.4Q321.3 -1.9 321.6 -2.2Q321.9 -2.6 322.5 -2.9L324.3 -3.5Q325.8 -4.2 327 -5.6Q328.2 -7.1 329.2 -10.4L345.3 -62Q345.9 -64.1 345.5 -65.2Q345.1 -66.2 343.4 -66.9Q342.4 -67.3 342 -67.7Q341.5 -68 341.5 -68.6Q341.5 -69.3 342 -69.7Q342.5 -70 343.4 -70H365.6Q366.6 -70 367 -69.7Q367.5 -69.3 367.5 -68.6Q367.5 -68 367.1 -67.7Q366.7 -67.2 365.7 -66.9Q364.4 -66.6 364.2 -66Q363.9 -65.4 364.4 -63.9L382.8 -7.2Q383.4 -5.3 384.2 -4.4Q385.1 -3.5 386.6 -3.1Q387.5 -2.8 387.8 -2.4Q388.2 -2 388.2 -1.4Q388.2 -0.8 387.7 -0.4Q387.2 0 386.3 0H364.2Q363.3 0 362.8 -0.4Q362.3 -0.8 362.3 -1.4Q362.3 -2 362.7 -2.3Q363 -2.6 363.8 -2.9L366.4 -3.4Q367.7 -3.8 367.8 -4.5Q367.9 -5.3 367.4 -7L349 -64.4L350.4 -66L333.3 -10.7Q332.6 -8.7 332.9 -7.2Q333.1 -5.9 334.2 -5Q335.3 -4 337.2 -3.4L339.4 -2.9Q340.1 -2.6 340.4 -2.3Q340.8 -2 340.8 -1.4ZM414.6 -5.8Q414.6 -4.9 415.1 -4.4Q415.7 -3.9 416.8 -3.6L420.2 -3Q421.6 -2.6 421.6 -1.4Q421.6 -0.8 421.1 -0.4Q420.7 0 419.8 0H394.6Q393.6 0 393.1 -0.4Q392.7 -0.8 392.7 -1.4Q392.7 -2.6 394.1 -3L397.5 -3.6Q398.6 -3.9 399.2 -4.4Q399.8 -4.9 399.8 -5.8V-64.2Q399.8 -65.1 399.2 -65.6Q398.6 -66.2 397.5 -66.4L394.1 -67Q392.7 -67.5 392.7 -68.6Q392.7 -69.2 393.1 -69.6Q393.6 -70 394.6 -70H419.8Q420.7 -70 421.1 -69.6Q421.6 -69.2 421.6 -68.6Q421.6 -67.5 420.2 -67L416.8 -66.4Q415.7 -66.2 415.1 -65.6Q414.6 -65.1 414.6 -64.2Z"></path></svg>
+        </a>
+        <span id="nav-subtitle" class="hidden text-[13px] text-[#5E6978] sm:inline">· Tableaux de bord &amp; automatisation PME · Lyon</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center rounded-[8px] border border-[#E3E1DA] bg-white p-0.5" role="group" aria-label="Langue">
+          <button id="btn-lang-fr" type="button" class="rounded-[6px] bg-[#1C2430] px-2.5 py-1 font-mono-tag text-white">FR</button>
+          <button id="btn-lang-en" type="button" class="rounded-[6px] px-2.5 py-1 font-mono-tag text-[#5E6978]">EN</button>
+        </div>
+
+        <button id="btn-toggle-prices" type="button" class="rounded-[8px] border border-[#1C2430] bg-transparent px-3.5 py-2 text-[13px] font-medium text-[#1C2430] transition hover:bg-[#E8F0EC]">Masquer les tarifs</button>
+
+        <button id="btn-download-clean" type="button" class="rounded-[8px] bg-[#4E7A68] px-4 py-2 text-[13px] font-medium text-white transition hover:bg-[#3D6354]">Télécharger / PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Ardoise #1C2430 -->
+  <header id="top" class="bg-[#1C2430] text-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="mb-8 py-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -81.2 421.6 92.4" role="img" aria-label="KurtAI" style="height:42px;width:auto;display:block"><title>KurtAI</title><g transform="translate(-17.97 -96.6) scale(2.5667)"><path fill="#FFFFFF" d="M15 6 L15 42 L7 42 L7 6Z"></path><path fill="#9CC3B0" d="M41.5 6 L30.5 6 L26.17 10.33 L37.17 10.33ZM35.17 12.33 L24.17 12.33 L19.83 16.67 L30.83 16.67ZM15 23 L24.5 23 L28.83 18.67 L17.83 18.67 L15 21.5ZM15 26.5 L17.83 29.33 L28.83 29.33 L24.5 25 L15 25ZM24.17 35.67 L35.17 35.67 L30.83 31.33 L19.83 31.33ZM30.5 42 L41.5 42 L37.17 37.67 L26.17 37.67Z"></path></g><path fill="#FFFFFF" d="M135.7 -26.1 165.1 -57.2Q167.2 -59.4 167.9 -61.2Q168.5 -63.2 167.8 -64.5Q167.1 -65.9 165.1 -66.5L162.5 -67Q161.8 -67.3 161.4 -67.7Q161.1 -68 161.1 -68.6Q161.1 -69.2 161.6 -69.6Q162.1 -70 163 -70H183.1Q184.1 -70 184.6 -69.6Q185 -69.2 185 -68.6Q185 -68 184.6 -67.7Q184.2 -67.4 183.1 -67Q182 -66.7 180.9 -66.1Q179.8 -65.5 178.3 -64.5Q176.8 -63.4 174.7 -61.5Q172.7 -59.7 169.6 -56.7L137.1 -23.1ZM147.4 -37 158.5 -46.9 181.7 -7.1Q182.8 -5.1 183.9 -4.2Q185 -3.4 186.7 -3.2Q187.7 -2.9 188.1 -2.4Q188.4 -2 188.4 -1.4Q188.4 -0.8 187.9 -0.4Q187.4 0 186.5 0H162Q161.1 0 160.6 -0.4Q160.1 -0.8 160.1 -1.5Q160.1 -2.1 160.4 -2.4Q160.8 -2.8 161.4 -3L164.6 -3.5Q165.5 -3.7 165.6 -4.4Q165.8 -5.2 164.9 -6.8ZM139.8 -5.8Q139.8 -4.9 140.3 -4.4Q140.9 -3.9 141.9 -3.6L145.2 -3Q146 -2.7 146.2 -2.4Q146.6 -2 146.6 -1.4Q146.6 -0.8 146.1 -0.4Q145.7 0 144.7 0H119.8Q118.9 0 118.4 -0.4Q118 -0.8 118 -1.4Q118 -2.6 119.4 -3L122.8 -3.6Q123.9 -3.9 124.5 -4.4Q125 -4.9 125 -5.8V-64.2Q125 -65.1 124.5 -65.6Q123.9 -66.2 122.8 -66.4L119.4 -67Q118 -67.5 118 -68.6Q118 -69.2 118.4 -69.6Q118.9 -70 119.8 -70H145Q146 -70 146.4 -69.6Q146.9 -69.2 146.9 -68.6Q146.9 -67.5 145.5 -67L142.1 -66.4Q141 -66.2 140.4 -65.6Q139.8 -65.1 139.8 -64.2ZM224.6 -4.6V-8.9L224.3 -9.2V-37.8Q224.3 -38.6 224 -39Q223.8 -39.4 223.1 -39.5L220.2 -39.6Q219.6 -39.7 219.3 -40Q219.1 -40.2 219.1 -40.7Q219.1 -41.2 219.4 -41.5Q219.7 -41.9 220.5 -42.2L232.1 -45.8Q233.4 -46.2 234.1 -46.5Q234.8 -46.7 235.5 -46.7Q236.4 -46.7 236.9 -46.1Q237.4 -45.5 237.4 -44.6V-5.7Q237.4 -4.5 237.8 -3.9Q238.2 -3.4 239 -3.1L241.2 -2.7Q241.9 -2.5 242.2 -2.1Q242.5 -1.8 242.5 -1.3Q242.5 -0.7 242.1 -0.4Q241.7 0 240.8 0H228.7Q226.9 0 225.7 -1.3Q224.6 -2.6 224.6 -4.6ZM194.2 -12.9V-37.8Q194.2 -38.6 193.9 -39Q193.7 -39.4 193 -39.5L190.1 -39.6Q189.5 -39.7 189.2 -40Q189 -40.2 189 -40.7Q189 -41.2 189.3 -41.5Q189.6 -41.9 190.4 -42.2L202 -45.8Q203.3 -46.3 204 -46.5Q204.8 -46.7 205.3 -46.7Q206.3 -46.7 206.8 -46.1Q207.4 -45.5 207.4 -44.6V-14.6Q207.4 -10.2 209.4 -8.1Q211.5 -6 214.9 -6Q217.1 -6 219.4 -7Q221.8 -8 224.2 -10.1L226.1 -11.7L227.6 -10.2L225.7 -8.5Q219.9 -3.2 215.4 -1.1Q211 1.1 207.1 1.1Q201.4 1.1 197.8 -2.6Q194.2 -6.2 194.2 -12.9ZM263.9 -25.8Q263.9 -32.8 265.8 -37.5Q267.8 -42.2 271 -44.5Q274.2 -46.9 277.8 -46.9Q282.1 -46.9 284.4 -44.3Q286.7 -41.8 286.7 -37.1Q286.7 -33 284.9 -30.9Q283.1 -28.9 280.3 -28.9Q277.6 -28.9 276.1 -30.4Q274.8 -31.9 274.7 -34.6V-36.4Q274.7 -37.9 274 -38.7Q273.4 -39.5 271.8 -39.5Q270.1 -39.5 268.6 -38Q267.1 -36.5 266.1 -33.5Q265.1 -30.5 265.1 -25.8ZM264.7 -44.5 265.1 -30.8V-5.8Q265.1 -4.8 265.6 -4.2Q266 -3.6 267.1 -3.4L271.7 -2.7Q272.5 -2.6 272.8 -2.2Q273.2 -1.9 273.2 -1.3Q273.2 -0.7 272.7 -0.4Q272.2 0 271.4 0H248.6Q247.8 0 247.3 -0.4Q246.9 -0.7 246.9 -1.3Q246.9 -1.8 247.2 -2.1Q247.5 -2.5 248.2 -2.7L250.5 -3.1Q251.3 -3.4 251.6 -3.9Q252 -4.5 252 -5.6V-37.9Q252 -38.7 251.7 -39.1Q251.5 -39.5 250.8 -39.6L247.8 -39.7Q247.3 -39.8 247 -40.1Q246.7 -40.4 246.7 -40.9Q246.7 -41.4 247.1 -41.7Q247.4 -42 248.2 -42.3L259.7 -45.7Q261.2 -46.2 261.9 -46.4Q262.7 -46.6 263.1 -46.6Q263.8 -46.6 264.2 -46.1Q264.6 -45.6 264.7 -44.5ZM292.7 -42.4 289.4 -43.2Q288.7 -43.4 288.3 -43.7Q288 -44.1 288 -44.5Q288 -45.1 288.4 -45.5Q288.9 -45.8 289.5 -45.8H293.2Q293.9 -45.8 294.5 -46.1Q295.1 -46.4 295.6 -47.1L302.9 -55.6Q303.7 -56.4 304.3 -56.8Q304.9 -57.2 305.6 -57.2Q306.3 -57.2 306.7 -56.8Q307.1 -56.3 307.1 -55.5V-13.1Q307.1 -9.2 308.5 -7.3Q309.9 -5.5 312.5 -5.5Q313.9 -5.5 314.9 -6Q315.9 -6.5 316.5 -7.3Q317.2 -8.1 317.8 -8.9Q318.4 -9.8 319 -10.5Q319.4 -10.7 319.8 -10.4Q320.2 -10.1 320.1 -9.3Q319.7 -6.2 318.1 -4Q316.4 -1.7 313.6 -0.4Q310.9 1 307.2 1Q301 1 297.6 -2.1Q294.2 -5.1 294.2 -11.2V-40.3Q294.2 -41.2 293.8 -41.7Q293.5 -42.2 292.7 -42.4ZM302.4 -42.6 302.6 -45.8H318.3Q319.1 -45.8 319.5 -45.5Q319.9 -45.2 319.9 -44.6Q319.9 -43.8 319.1 -43.2Q318.2 -42.6 316.4 -42.6ZM336.3 -27.8H364L364.2 -24.5H336ZM340.8 -1.4Q340.8 -0.8 340.3 -0.4Q339.9 0 338.9 0H323.1Q322.2 0 321.7 -0.4Q321.3 -0.8 321.3 -1.4Q321.3 -1.9 321.6 -2.2Q321.9 -2.6 322.5 -2.9L324.3 -3.5Q325.8 -4.2 327 -5.6Q328.2 -7.1 329.2 -10.4L345.3 -62Q345.9 -64.1 345.5 -65.2Q345.1 -66.2 343.4 -66.9Q342.4 -67.3 342 -67.7Q341.5 -68 341.5 -68.6Q341.5 -69.3 342 -69.7Q342.5 -70 343.4 -70H365.6Q366.6 -70 367 -69.7Q367.5 -69.3 367.5 -68.6Q367.5 -68 367.1 -67.7Q366.7 -67.2 365.7 -66.9Q364.4 -66.6 364.2 -66Q363.9 -65.4 364.4 -63.9L382.8 -7.2Q383.4 -5.3 384.2 -4.4Q385.1 -3.5 386.6 -3.1Q387.5 -2.8 387.8 -2.4Q388.2 -2 388.2 -1.4Q388.2 -0.8 387.7 -0.4Q387.2 0 386.3 0H364.2Q363.3 0 362.8 -0.4Q362.3 -0.8 362.3 -1.4Q362.3 -2 362.7 -2.3Q363 -2.6 363.8 -2.9L366.4 -3.4Q367.7 -3.8 367.8 -4.5Q367.9 -5.3 367.4 -7L349 -64.4L350.4 -66L333.3 -10.7Q332.6 -8.7 332.9 -7.2Q333.1 -5.9 334.2 -5Q335.3 -4 337.2 -3.4L339.4 -2.9Q340.1 -2.6 340.4 -2.3Q340.8 -2 340.8 -1.4ZM414.6 -5.8Q414.6 -4.9 415.1 -4.4Q415.7 -3.9 416.8 -3.6L420.2 -3Q421.6 -2.6 421.6 -1.4Q421.6 -0.8 421.1 -0.4Q420.7 0 419.8 0H394.6Q393.6 0 393.1 -0.4Q392.7 -0.8 392.7 -1.4Q392.7 -2.6 394.1 -3L397.5 -3.6Q398.6 -3.9 399.2 -4.4Q399.8 -4.9 399.8 -5.8V-64.2Q399.8 -65.1 399.2 -65.6Q398.6 -66.2 397.5 -66.4L394.1 -67Q392.7 -67.5 392.7 -68.6Q392.7 -69.2 393.1 -69.6Q393.6 -70 394.6 -70H419.8Q420.7 -70 421.1 -69.6Q421.6 -69.2 421.6 -68.6Q421.6 -67.5 420.2 -67L416.8 -66.4Q415.7 -66.2 415.1 -65.6Q414.6 -65.1 414.6 -64.2Z"></path></svg>
+      </div>
+
+      <span id="hero-tag" class="inline-block rounded-[6px] bg-white/10 px-2.5 py-1 font-mono-tag uppercase text-[#9CC3B0]">TABLEAUX DE BORD &amp; AUTOMATISATION · INSTALLÉS CHEZ VOUS</span>
+
+      <h1 id="hero-title" class="font-display mt-4 max-w-3xl text-[32px] leading-[38px] text-white sm:text-[42px] sm:leading-[48px]">Vos chiffres à jour sans ressaisie sur Excel. Vos tâches répétitives automatisées.</h1>
+
+      <p id="hero-sub" class="mt-4 max-w-[68ch] text-[16px] leading-[26px] text-slate-300">KurtAI relie vos exports existants (gestion, comptabilité, fichiers Excel, devis, SAV) à des tableaux de bord fiables et à des assistants installés sur vos propres comptes.</p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a id="hero-cta-primary" href="#offres" class="inline-flex h-[44px] items-center rounded-[8px] bg-[#4E7A68] px-5 text-[14px] font-medium text-white transition hover:bg-[#3D6354]">Découvrir les bases pré-packagées</a>
+        <a id="hero-cta-secondary" href="#qui-sommes-nous" class="inline-flex h-[44px] items-center rounded-[8px] border border-white/40 bg-transparent px-5 text-[14px] font-medium text-white transition hover:bg-white/10">Notre approche</a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-4 border-t border-white/15 pt-8 sm:grid-cols-3">
+        <div class="rounded-[12px] border border-white/15 bg-white/5 p-4">
+          <div id="p1-tag" class="font-mono-tag uppercase text-[#9CC3B0]">01 · RAPIDE</div>
+          <div id="p1-title" class="mt-1 text-[16px] font-semibold text-white">Premiers résultats dès 2 jours</div>
+          <p id="p1-desc" class="mt-1 text-[13px] leading-[20px] text-slate-300">Pas de projet informatique interminable : nous partons de vos fichiers actuels.</p>
+        </div>
+        <div class="rounded-[12px] border border-white/15 bg-white/5 p-4">
+          <div id="p2-tag" class="font-mono-tag uppercase text-[#9CC3B0]">02 · CHEZ VOUS</div>
+          <div id="p2-title" class="mt-1 text-[16px] font-semibold text-white">Installé sur vos propres comptes</div>
+          <p id="p2-desc" class="mt-1 text-[13px] leading-[20px] text-slate-300">Vos accès, vos données, une seule brique à héberger à coût modéré annoncé d'avance.</p>
+        </div>
+        <div class="rounded-[12px] border border-white/15 bg-white/5 p-4">
+          <div id="p3-tag" class="font-mono-tag uppercase text-[#9CC3B0]">03 · FIABLE</div>
+          <div id="p3-title" class="mt-1 text-[16px] font-semibold text-white">Aucun chiffre inventé</div>
+          <p id="p3-desc" class="mt-1 text-[13px] leading-[20px] text-slate-300">Les calculs sont reproductibles et traçables jusqu'à vos sources ; vous validez avant envoi.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6">
+
+    <!-- Méthode en 3 étapes -->
+    <section id="section-methode" class="rounded-[12px] border border-[#E3E1DA] bg-white p-6 sm:p-8">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span id="arch-tag" class="inline-block rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">PRINCIPE DE FONCTIONNEMENT</span>
+          <h2 id="arch-title" class="font-display mt-2 text-[26px] leading-[32px] text-[#1C2430] sm:text-[30px] sm:leading-[36px]">Vos données restent chez vous, l'outil fait le tri et les calculs</h2>
+        </div>
+        <span id="arch-badge" class="font-mono-tag uppercase text-[#5E6978]">3 ÉTAPES SIMPLES</span>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-[12px] border border-[#E3E1DA] bg-[#F7F6F2] p-4">
+          <div class="flex items-center justify-between">
+            <span id="s1-tag" class="font-mono-tag uppercase text-[#3D6354]">ÉTAPE 1 · VOS DONNÉES</span>
+            <svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          </div>
+          <h3 id="s1-title" class="font-display mt-2 text-[19px] leading-[26px] text-[#1C2430]">Vos fichiers et logiciels actuels</h3>
+          <p id="s1-desc" class="mt-1 text-[13px] leading-[20px] text-[#3A4656]">Exports de gestion commerciale, comptabilité, fichiers Excel, demandes clients ou planning SAV, sans changer vos outils.</p>
+        </div>
+
+        <div class="rounded-[12px] border border-[#4E7A68] bg-[#E8F0EC]/45 p-4">
+          <div class="flex items-center justify-between">
+            <span id="s2-tag" class="font-mono-tag uppercase text-[#3D6354]">ÉTAPE 2 · TRAITEMENT KURTAI</span>
+            <svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+          <h3 id="s2-title" class="font-display mt-2 text-[19px] leading-[26px] text-[#1C2430]">Calculs reproductibles, l'IA rédige</h3>
+          <p id="s2-desc" class="mt-1 text-[13px] leading-[20px] text-[#3A4656]">Les chiffres (marges, stocks, encours) sont calculés par programme de façon traçable. L'assistant rédige ou classe les textes.</p>
+        </div>
+
+        <div class="rounded-[12px] border border-[#E3E1DA] bg-[#F7F6F2] p-4">
+          <div class="flex items-center justify-between">
+            <span id="s3-tag" class="font-mono-tag uppercase text-[#3D6354]">ÉTAPE 3 · VOTRE VALIDATION</span>
+            <svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          </div>
+          <h3 id="s3-title" class="font-display mt-2 text-[19px] leading-[26px] text-[#1C2430]">Vous gardez le dernier mot</h3>
+          <p id="s3-desc" class="mt-1 text-[13px] leading-[20px] text-[#3A4656]">Tableaux de bord à jour et projets de devis ou réponses préparés : rien n'est envoyé ou validé sans votre accord.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Les 4 Bases Pré-packagées -->
+    <section id="offres" class="space-y-4">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span id="pkg-tag" class="inline-block rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">NOS BASES PRÉ-PACKAGÉES</span>
+          <h2 id="pkg-title" class="font-display mt-2 text-[26px] leading-[32px] text-[#1C2430] sm:text-[30px] sm:leading-[36px]">Des bases claires, ajustées sur devis selon votre périmètre</h2>
+        </div>
+        <div id="parcours-label" class="font-mono-tag uppercase text-[#5E6978]">PARCOURS : DIAGNOSTIC → BASE PRÉ-PACKAGÉE → SUR MESURE</div>
+      </div>
+
+      <div id="packages-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <article class="flex flex-col justify-between rounded-[12px] bg-white p-6 border border-[#E3E1DA]">
+              <div>
+                
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">DÉCOUVERTE · BASE 2 JOURS</span>
+                  <svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle><path d="m16 16-1.9-1.9"></path></svg>
+                </div>
+                <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-[21px] leading-[28px] text-[#1C2430]">Diagnostic et maquette</h3>
+                  <span class="font-mono-tag uppercase text-[#5E6978]">Base Spark</span>
+                </div>
+                <p class="mt-0.5 text-[14px] leading-[22px] text-[#5E6978]">Tester concrètement sur vos propres fichiers</p>
+
+                <div class="my-4 border-y border-dashed border-[#E3E1DA] py-3">
+                  <div class="price-amount-only">
+                    <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">À partir de </div>
+                    <div class="mt-0.5 flex items-baseline gap-1.5">
+                      <span class="font-mono-num text-[32px] leading-[36px] text-[#1C2430]">1 200 €</span>
+                      <span class="text-[13px] text-[#5E6978]">HT</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 text-[13px] leading-[20px] text-[#3A4656]">Base pré-packagée · 2 jours · Ajustée selon le nombre de fichiers</div>
+                </div>
+
+                <ul class="space-y-2 text-[14px] leading-[22px] text-[#1C2430]">
+                  <li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Analyse d'un besoin précis et de vos exports gestion / Excel.</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Mise au propre d'un échantillon de vos vraies données.</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Réalisation d'une première maquette fonctionnelle testée ensemble.</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Chiffrage sur mesure du déploiement avant d'aller plus loin.</span></li>
+                </ul>
+                
+              </div>
+
+              <div class="mt-5 space-y-2">
+                <div class="rounded-[8px] border border-[#E3E1DA] bg-[#F7F6F2] p-3 text-[13px] leading-[20px] text-[#3A4656]">
+                  Idéal pour : cadrer le périmètre exact sans risque. Montant déduit si vous signez Core ou 360 sous 30 jours.
+                </div>
+                <details class="text-[13px] leading-[20px] text-[#3D6354]" open="">
+                  <summary class="cursor-pointer font-medium hover:underline">Frais externes non inclus</summary>
+                  <p class="mt-1 text-[#5E6978]">Non inclus : mise en service complète pour toute l'équipe.</p>
+                </details>
+              </div>
+            </article>
+            <article class="flex flex-col justify-between rounded-[12px] bg-white p-6 border-2 border-[#4E7A68]">
+              <div>
+                <div class="mb-2"><span class="inline-block rounded-[6px] bg-[#A65A17] px-2.5 py-1 font-mono-tag uppercase text-white">RECOMMANDÉ POUR DÉMARRER</span></div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">PILOTAGE · BASE 3 JOURS</span>
+                  <svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
+                <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-[21px] leading-[28px] text-[#1C2430]">Tableaux de bord et chiffres clés</h3>
+                  <span class="font-mono-tag uppercase text-[#5E6978]">Base Pulse</span>
+                </div>
+                <p class="mt-0.5 text-[14px] leading-[22px] text-[#5E6978]">Vos indicateurs à jour sans ressaisie Excel</p>
+
+                <div class="my-4 border-y border-dashed border-[#E3E1DA] py-3">
+                  <div class="price-amount-only">
+                    <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">À partir de </div>
+                    <div class="mt-0.5 flex items-baseline gap-1.5">
+                      <span class="font-mono-num text-[32px] leading-[36px] text-[#1C2430]">1 900 €</span>
+                      <span class="text-[13px] text-[#5E6978]">HT</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 text-[13px] leading-[20px] text-[#3A4656]">Base pré-packagée · dès 3 jours · Sur devis selon sources</div>
+                </div>
+
+                <ul class="space-y-2 text-[14px] leading-[22px] text-[#1C2430]">
+                  <li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Connexion de 2 sources de base (extensible sur devis selon vos fichiers).</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>1 tableau de bord clair pour suivre l'activité en un coup d'œil.</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Jusqu'à 8 indicateurs clés : chiffre d'affaires, marges, stocks, impayés.</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Chiffres reproductibles et traçables jusqu'à vos écritures sources.</span></li>
+                </ul>
+                <div class="mt-3 rounded-[8px] border border-[#E3E1DA] bg-[#F7F6F2] p-2.5">
+                <div class="flex items-center justify-between font-mono-tag text-[9px] uppercase text-[#5E6978]">
+                  <span>Aperçu maquette · Données fictives</span>
+                  <span class="text-[#3D6354]">● LIVE</span>
+                </div>
+                <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-left">
+                  <div class="rounded bg-white p-1.5 border border-[#E3E1DA]">
+                    <div class="text-[9px] text-[#5E6978]">CA Cumulé YTD</div>
+                    <div class="font-mono-num text-[12px] text-[#1C2430]">1 420 k€</div>
+                  </div>
+                  <div class="rounded bg-white p-1.5 border border-[#E3E1DA]">
+                    <div class="text-[9px] text-[#5E6978]">Marge Brute</div>
+                    <div class="font-mono-num text-[12px] text-[#3D6354]">38,4 %</div>
+                  </div>
+                  <div class="rounded bg-white p-1.5 border border-[#E3E1DA]">
+                    <div class="text-[9px] text-[#5E6978]">Alertes Stock</div>
+                    <div class="font-mono-num text-[12px] text-[#A65A17]">3 réf.</div>
+                  </div>
+                </div>
+              </div>
+              </div>
+
+              <div class="mt-5 space-y-2">
+                <div class="rounded-[8px] border border-[#E3E1DA] bg-[#F7F6F2] p-3 text-[13px] leading-[20px] text-[#3A4656]">
+                  Idéal pour : dirigeants et responsables administratifs (périmètre modulable selon vos exports).
+                </div>
+                <details class="text-[13px] leading-[20px] text-[#3D6354]" open="">
+                  <summary class="cursor-pointer font-medium hover:underline">Frais externes non inclus</summary>
+                  <p class="mt-1 text-[#5E6978]">Non inclus : hébergement dédié (~20–25 €/mois), consommation IA et sources additionnelles.</p>
+                </details>
+              </div>
+            </article>
+            <article class="flex flex-col justify-between rounded-[12px] bg-white p-6 border border-[#E3E1DA]">
+              <div>
+                
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">GAIN DE TEMPS · BASE 5 JOURS</span>
+                  <svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M12 2v6"></path><circle cx="9" cy="14" r="1"></circle><circle cx="15" cy="14" r="1"></circle></svg>
+                </div>
+                <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-[21px] leading-[28px] text-[#1C2430]">Assistant administratif et devis</h3>
+                  <span class="font-mono-tag uppercase text-[#5E6978]">Base Core</span>
+                </div>
+                <p class="mt-0.5 text-[14px] leading-[22px] text-[#5E6978]">Automatiser une tâche répétitive au quotidien</p>
+
+                <div class="my-4 border-y border-dashed border-[#E3E1DA] py-3">
+                  <div class="price-amount-only">
+                    <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">À partir de </div>
+                    <div class="mt-0.5 flex items-baseline gap-1.5">
+                      <span class="font-mono-num text-[32px] leading-[36px] text-[#1C2430]">3 900 €</span>
+                      <span class="text-[13px] text-[#5E6978]">HT</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 text-[13px] leading-[20px] text-[#3A4656]">Base pré-packagée · dès 5 jours · Sur devis selon règles métier</div>
+                </div>
+
+                <ul class="space-y-2 text-[14px] leading-[22px] text-[#1C2430]">
+                  <li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>1 assistant dédié (pré-chiffrage devis, tri demandes SAV, saisie factures).</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Relié à vos outils existants (2 logiciels de base, extensible sur mesure).</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Validation humaine systématique avant tout envoi ou écriture.</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Guide d'utilisation simple et documentation complète inclus.</span></li>
+                </ul>
+                
+              </div>
+
+              <div class="mt-5 space-y-2">
+                <div class="rounded-[8px] border border-[#E3E1DA] bg-[#F7F6F2] p-3 text-[13px] leading-[20px] text-[#3A4656]">
+                  Idéal pour : soulager l'administratif, le chiffrage ou le suivi client au quotidien.
+                </div>
+                <details class="text-[13px] leading-[20px] text-[#3D6354]" open="">
+                  <summary class="cursor-pointer font-medium hover:underline">Frais externes non inclus</summary>
+                  <p class="mt-1 text-[#5E6978]">Non inclus : hébergement dédié (~20–25 €/mois), consommation IA et connecteurs additionnels.</p>
+                </details>
+              </div>
+            </article>
+            <article class="flex flex-col justify-between rounded-[12px] bg-white p-6 border border-[#E3E1DA]">
+              <div>
+                
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">COMPLET · BASE 10 JOURS</span>
+                  <svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                </div>
+                <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-[21px] leading-[28px] text-[#1C2430]">Pack pilotage + assistant</h3>
+                  <span class="font-mono-tag uppercase text-[#5E6978]">Base 360</span>
+                </div>
+                <p class="mt-0.5 text-[14px] leading-[22px] text-[#5E6978]">Tableaux de bord + automatisation + formation</p>
+
+                <div class="my-4 border-y border-dashed border-[#E3E1DA] py-3">
+                  <div class="price-amount-only">
+                    <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">À partir de <span class="ml-1 line-through">au lieu de 7 200 € HT</span></div>
+                    <div class="mt-0.5 flex items-baseline gap-1.5">
+                      <span class="font-mono-num text-[32px] leading-[36px] text-[#1C2430]">6 500 €</span>
+                      <span class="text-[13px] text-[#5E6978]">HT</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 text-[13px] leading-[20px] text-[#3A4656]">Base pré-packagée · dès 10 jours · Sur devis selon périmètre</div>
+                </div>
+
+                <ul class="space-y-2 text-[14px] leading-[22px] text-[#1C2430]">
+                  <li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>L'ensemble de la base Tableaux de bord et chiffres clés (Pulse).</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>L'ensemble de la base Assistant administratif et devis (Core).</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>2 jours dédiés à la formation de vos équipes et à la prise en main.</span></li><li class="flex items-start gap-2"><svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>1er mois de suivi Care Essentiel inclus + remise de tous vos accès.</span></li>
+                </ul>
+                
+              </div>
+
+              <div class="mt-5 space-y-2">
+                <div class="rounded-[8px] border border-[#E3E1DA] bg-[#F7F6F2] p-3 text-[13px] leading-[20px] text-[#3A4656]">
+                  Idéal pour : moderniser durablement le suivi financier et le quotidien administratif.
+                </div>
+                <details class="text-[13px] leading-[20px] text-[#3D6354]" open="">
+                  <summary class="cursor-pointer font-medium hover:underline">Frais externes non inclus</summary>
+                  <p class="mt-1 text-[#5E6978]">Non inclus : hébergement dédié (~20–25 €/mois), consommation IA et suivi au-delà du 1er mois.</p>
+                </details>
+              </div>
+            </article></div>
+
+      <!-- Exemple concret illustratif -->
+      <div id="case-study-box" class="rounded-[12px] border border-[#E3E1DA] bg-white p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="case-tag" class="inline-block rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">EXEMPLE ILLUSTRATIF · PME NÉGOCE / INDUSTRIE (35 SALARIÉS)</span>
+          <span id="case-formula" class="font-mono-tag uppercase text-[#5E6978]">BASE PULSE · 3 JOURS D'INTERVENTION</span>
+        </div>
+        <div class="mt-3 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div>
+            <div id="case-before-lbl" class="font-mono-tag uppercase text-[#5E6978]">AVANT</div>
+            <p id="case-before-txt" class="mt-1 text-[13px] leading-[20px] text-[#3A4656]">6 heures par semaine passées à croiser manuellement les exports de facturation, les stocks et les retards de paiement sur Excel.</p>
+          </div>
+          <div>
+            <div id="case-after-lbl" class="font-mono-tag uppercase text-[#3D6354]">APRÈS MISE EN PLACE</div>
+            <p id="case-after-txt" class="mt-1 text-[13px] leading-[20px] text-[#1C2430]">Un tableau de bord actualisé automatiquement avec suivi du chiffre d'affaires, des marges par famille et des alertes impayés.</p>
+          </div>
+          <div class="rounded-[8px] border border-[#E3E1DA] bg-[#F7F6F2] p-3">
+            <div id="case-gain-lbl" class="font-mono-tag uppercase text-[#3D6354]">IMPACT CONSTATÉ (EXEMPLE TYPE)</div>
+            <div id="case-gain-num" class="font-mono-num mt-1 text-[20px] leading-[26px] text-[#1C2430]">~24 h / mois économisées</div>
+            <p id="case-gain-sub" class="mt-0.5 text-[12px] leading-[18px] text-[#5E6978]">Clôture mensuelle raccourcie de 3 jours et visibilité immédiate sur les marges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suivi & Évolutions -->
+    <section id="section-care" class="rounded-[12px] border border-[#E3E1DA] bg-white p-6 sm:p-8">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span id="care-tag" class="inline-block rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">SUIVI &amp; TRANQUILLITÉ (OPTIONNEL)</span>
+          <h2 id="care-title" class="font-display mt-2 text-[26px] leading-[32px] text-[#1C2430] sm:text-[30px] sm:leading-[36px]">Vous restez autonome, avec un suivi léger si vous le souhaitez</h2>
+        </div>
+        <span id="care-badge" class="font-mono-tag uppercase text-[#5E6978]">SANS ENGAGEMENT DE DURÉE</span>
+      </div>
+
+      <div id="care-grid" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-[12px] border border-[#E3E1DA] bg-[#F7F6F2] p-4">
+            <span class="font-mono-tag uppercase text-[#3D6354]">SUIVI LÉGER · MENSUEL</span>
+            <h3 class="font-display mt-1.5 text-[19px] leading-[26px] text-[#1C2430]">Care Essentiel</h3>
+            <div class="price-amount-only mt-2 flex items-baseline gap-1.5">
+              <span class="font-mono-num text-[24px] leading-[30px] text-[#1C2430]">190 €</span>
+              <span class="text-[13px] text-[#5E6978]">HT / mois</span>
+            </div>
+            <p class="mt-2 text-[13px] leading-[20px] text-[#3A4656]">Vérification du bon fonctionnement, veille sur les mises à jour et 1 heure d'ajustements incluse chaque mois.</p>
+          </div>
+          <div class="rounded-[12px] border border-[#E3E1DA] bg-[#F7F6F2] p-4">
+            <span class="font-mono-tag uppercase text-[#3D6354]">SUIVI &amp; AJUSTEMENTS · MENSUEL</span>
+            <h3 class="font-display mt-1.5 text-[19px] leading-[26px] text-[#1C2430]">Care Plus</h3>
+            <div class="price-amount-only mt-2 flex items-baseline gap-1.5">
+              <span class="font-mono-num text-[24px] leading-[30px] text-[#1C2430]">250 €</span>
+              <span class="text-[13px] text-[#5E6978]">HT / mois</span>
+            </div>
+            <p class="mt-2 text-[13px] leading-[20px] text-[#3A4656]">Care Essentiel + 2 heures d'ajustements mensuels et un point téléphonique de 30 minutes chaque mois.</p>
+          </div>
+          <div class="rounded-[12px] border border-[#E3E1DA] bg-[#F7F6F2] p-4">
+            <span class="font-mono-tag uppercase text-[#3D6354]">À LA DEMANDE · SANS ABONNEMENT</span>
+            <h3 class="font-display mt-1.5 text-[19px] leading-[26px] text-[#1C2430]">Évolutions à la carte</h3>
+            <div class="price-amount-only mt-2 flex items-baseline gap-1.5">
+              <span class="font-mono-num text-[24px] leading-[30px] text-[#1C2430]">350 €</span>
+              <span class="text-[13px] text-[#5E6978]">HT / demi-journée</span>
+            </div>
+            <p class="mt-2 text-[13px] leading-[20px] text-[#3A4656]">Ajout d'un nouveau fichier source, d'un indicateur ou d'une nouvelle règle métier sur devis court.</p>
+          </div></div>
+    </section>
+
+    <!-- Bloc Marque KurtAI · Lyon -->
+    <section id="qui-sommes-nous" class="rounded-[12px] border border-[#E3E1DA] bg-white p-6 sm:p-8">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-3 lg:col-span-7">
+          <div class="flex items-center gap-3.5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="KurtAI" style="height:44px;width:44px;display:block;flex-shrink:0"><title>KurtAI</title><path fill="#1C2430" d="M15 6 L15 42 L7 42 L7 6Z"></path><path fill="#4E7A68" d="M41.5 6 L30.5 6 L26.17 10.33 L37.17 10.33ZM35.17 12.33 L24.17 12.33 L19.83 16.67 L30.83 16.67ZM15 23 L24.5 23 L28.83 18.67 L17.83 18.67 L15 21.5ZM15 26.5 L17.83 29.33 L28.83 29.33 L24.5 25 L15 25ZM24.17 35.67 L35.17 35.67 L30.83 31.33 L19.83 31.33ZM30.5 42 L41.5 42 L37.17 37.67 L26.17 37.67Z"></path></svg>
+            <div>
+              <span id="about-tag" class="font-mono-tag uppercase text-[#3D6354]">L'EXPERTISE KURTAI · BASÉ À LYON</span>
+              <h2 id="about-title" class="font-display text-[22px] leading-[28px] text-[#1C2430]">La finance d'entreprise d'abord, l'informatique ensuite.</h2>
+            </div>
+          </div>
+
+          <p id="about-bio" class="max-w-[68ch] text-[14px] leading-[22px] text-[#3A4656]">KurtAI est né de plus de dix ans de pratique au sein de directions financières de groupes internationaux (contrôle de gestion, FP&amp;A, data). Nous parlons le langage de votre compte de résultat avant de parler d'outils : marges, stocks, clôtures, prévisions. Un seul interlocuteur, du diagnostic à la mise en service.</p>
+
+          <div class="rounded-[8px] border border-[#E3E1DA] bg-[#F7F6F2] p-3.5 text-[13px] leading-[20px] text-[#3A4656]">
+            <strong id="about-cont-title" class="block font-mono-tag uppercase text-[#3D6354]">CONTINUITÉ GARANTIE · AUCUNE DÉPENDANCE</strong>
+            <span id="about-cont-text">Tout est installé sur vos propres comptes, avec des outils standards et une documentation claire remise à la livraison. Tout est documenté et peut être repris facilement par le prestataire technique de votre choix.</span>
+          </div>
+        </div>
+
+        <div class="rounded-[12px] border border-[#E3E1DA] bg-[#F7F6F2] p-5 lg:col-span-5">
+          <div id="contact-tag" class="font-mono-tag uppercase text-[#3D6354]">CONTACT DIRECT</div>
+          <h3 id="contact-title" class="font-display mt-1 text-[20px] leading-[26px] text-[#1C2430]">Échangeons 20 minutes sur vos fichiers</h3>
+          <p id="contact-sub" class="mt-1 text-[13px] leading-[20px] text-[#5E6978]">Basé à Lyon · Intervention à distance ou sur place selon le besoin.</p>
+
+          <div class="mt-4 space-y-2 border-t border-dashed border-[#E3E1DA] pt-3 text-[13px]">
+            <div class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-[#3D6354]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              <a href="mailto:contact@kurtai.fr" class="font-mono-num text-[#1C2430] underline decoration-[#4E7A68]" target="_blank" rel="noopener noreferrer">contact@kurtai.fr</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-[#3D6354]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span id="contact-rdv" class="text-[#3A4656]">Premier échange découverte (20 min)</span>
+            </div>
+          </div>
+
+          <div id="legal-line" class="mt-4 border-t border-[#E3E1DA] pt-2.5 text-[11px] leading-[16px] text-[#5E6978]">KurtAI · Lyon — Mentions légales complètes et numéro SIRET communiqués sur chaque devis.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conditions & Modalités -->
+    <section id="section-conditions" class="rounded-[12px] border border-[#E3E1DA] bg-white p-6">
+      <h2 id="cond-title" class="font-display text-[20px] leading-[26px] text-[#1C2430]">Modalités de travail et conditions commerciales</h2>
+      <ul id="cond-list" class="mt-3 space-y-2 text-[13px] leading-[20px] text-[#3A4656]"><li>• Tous les montants sont indiqués en euros HT à titre de base de départ pré-packagée (TVA applicable selon régime en vigueur) et confirmés par un devis précis selon votre périmètre.</li><li>• Acompte de 40 % à la commande ; solde à la livraison (validation réputée acquise 8 jours après livraison sans réserve écrite).</li><li>• Validité des devis : 30 jours. Le montant du Diagnostic est intégralement déduit si vous signez un assistant (Core) ou un pack complet (360) sous 30 jours.</li><li>• Délais exprimés en jours d'intervention effectifs à réception de vos fichiers et accès conformes aux prérequis.</li><li>• Confidentialité et RGPD : contrat de sous-traitance (article 28 RGPD) signé et utilisation uniquement d'offres API professionnelles dont les conditions excluent l'entraînement sur vos données.</li></ul>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="border-t border-[#E3E1DA] pt-6 text-[13px] leading-[20px] text-[#5E6978]">
+      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div class="flex flex-wrap items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -81.2 421.6 92.4" role="img" aria-label="KurtAI" style="height:24px;width:auto;display:block"><title>KurtAI</title><g transform="translate(-17.97 -96.6) scale(2.5667)"><path fill="#1C2430" d="M15 6 L15 42 L7 42 L7 6Z"></path><path fill="#4E7A68" d="M41.5 6 L30.5 6 L26.17 10.33 L37.17 10.33ZM35.17 12.33 L24.17 12.33 L19.83 16.67 L30.83 16.67ZM15 23 L24.5 23 L28.83 18.67 L17.83 18.67 L15 21.5ZM15 26.5 L17.83 29.33 L28.83 29.33 L24.5 25 L15 25ZM24.17 35.67 L35.17 35.67 L30.83 31.33 L19.83 31.33ZM30.5 42 L41.5 42 L37.17 37.67 L26.17 37.67Z"></path></g><path fill="#1C2430" d="M135.7 -26.1 165.1 -57.2Q167.2 -59.4 167.9 -61.2Q168.5 -63.2 167.8 -64.5Q167.1 -65.9 165.1 -66.5L162.5 -67Q161.8 -67.3 161.4 -67.7Q161.1 -68 161.1 -68.6Q161.1 -69.2 161.6 -69.6Q162.1 -70 163 -70H183.1Q184.1 -70 184.6 -69.6Q185 -69.2 185 -68.6Q185 -68 184.6 -67.7Q184.2 -67.4 183.1 -67Q182 -66.7 180.9 -66.1Q179.8 -65.5 178.3 -64.5Q176.8 -63.4 174.7 -61.5Q172.7 -59.7 169.6 -56.7L137.1 -23.1ZM147.4 -37 158.5 -46.9 181.7 -7.1Q182.8 -5.1 183.9 -4.2Q185 -3.4 186.7 -3.2Q187.7 -2.9 188.1 -2.4Q188.4 -2 188.4 -1.4Q188.4 -0.8 187.9 -0.4Q187.4 0 186.5 0H162Q161.1 0 160.6 -0.4Q160.1 -0.8 160.1 -1.5Q160.1 -2.1 160.4 -2.4Q160.8 -2.8 161.4 -3L164.6 -3.5Q165.5 -3.7 165.6 -4.4Q165.8 -5.2 164.9 -6.8ZM139.8 -5.8Q139.8 -4.9 140.3 -4.4Q140.9 -3.9 141.9 -3.6L145.2 -3Q146 -2.7 146.2 -2.4Q146.6 -2 146.6 -1.4Q146.6 -0.8 146.1 -0.4Q145.7 0 144.7 0H119.8Q118.9 0 118.4 -0.4Q118 -0.8 118 -1.4Q118 -2.6 119.4 -3L122.8 -3.6Q123.9 -3.9 124.5 -4.4Q125 -4.9 125 -5.8V-64.2Q125 -65.1 124.5 -65.6Q123.9 -66.2 122.8 -66.4L119.4 -67Q118 -67.5 118 -68.6Q118 -69.2 118.4 -69.6Q118.9 -70 119.8 -70H145Q146 -70 146.4 -69.6Q146.9 -69.2 146.9 -68.6Q146.9 -67.5 145.5 -67L142.1 -66.4Q141 -66.2 140.4 -65.6Q139.8 -65.1 139.8 -64.2ZM224.6 -4.6V-8.9L224.3 -9.2V-37.8Q224.3 -38.6 224 -39Q223.8 -39.4 223.1 -39.5L220.2 -39.6Q219.6 -39.7 219.3 -40Q219.1 -40.2 219.1 -40.7Q219.1 -41.2 219.4 -41.5Q219.7 -41.9 220.5 -42.2L232.1 -45.8Q233.4 -46.2 234.1 -46.5Q234.8 -46.7 235.5 -46.7Q236.4 -46.7 236.9 -46.1Q237.4 -45.5 237.4 -44.6V-5.7Q237.4 -4.5 237.8 -3.9Q238.2 -3.4 239 -3.1L241.2 -2.7Q241.9 -2.5 242.2 -2.1Q242.5 -1.8 242.5 -1.3Q242.5 -0.7 242.1 -0.4Q241.7 0 240.8 0H228.7Q226.9 0 225.7 -1.3Q224.6 -2.6 224.6 -4.6ZM194.2 -12.9V-37.8Q194.2 -38.6 193.9 -39Q193.7 -39.4 193 -39.5L190.1 -39.6Q189.5 -39.7 189.2 -40Q189 -40.2 189 -40.7Q189 -41.2 189.3 -41.5Q189.6 -41.9 190.4 -42.2L202 -45.8Q203.3 -46.3 204 -46.5Q204.8 -46.7 205.3 -46.7Q206.3 -46.7 206.8 -46.1Q207.4 -45.5 207.4 -44.6V-14.6Q207.4 -10.2 209.4 -8.1Q211.5 -6 214.9 -6Q217.1 -6 219.4 -7Q221.8 -8 224.2 -10.1L226.1 -11.7L227.6 -10.2L225.7 -8.5Q219.9 -3.2 215.4 -1.1Q211 1.1 207.1 1.1Q201.4 1.1 197.8 -2.6Q194.2 -6.2 194.2 -12.9ZM263.9 -25.8Q263.9 -32.8 265.8 -37.5Q267.8 -42.2 271 -44.5Q274.2 -46.9 277.8 -46.9Q282.1 -46.9 284.4 -44.3Q286.7 -41.8 286.7 -37.1Q286.7 -33 284.9 -30.9Q283.1 -28.9 280.3 -28.9Q277.6 -28.9 276.1 -30.4Q274.8 -31.9 274.7 -34.6V-36.4Q274.7 -37.9 274 -38.7Q273.4 -39.5 271.8 -39.5Q270.1 -39.5 268.6 -38Q267.1 -36.5 266.1 -33.5Q265.1 -30.5 265.1 -25.8ZM264.7 -44.5 265.1 -30.8V-5.8Q265.1 -4.8 265.6 -4.2Q266 -3.6 267.1 -3.4L271.7 -2.7Q272.5 -2.6 272.8 -2.2Q273.2 -1.9 273.2 -1.3Q273.2 -0.7 272.7 -0.4Q272.2 0 271.4 0H248.6Q247.8 0 247.3 -0.4Q246.9 -0.7 246.9 -1.3Q246.9 -1.8 247.2 -2.1Q247.5 -2.5 248.2 -2.7L250.5 -3.1Q251.3 -3.4 251.6 -3.9Q252 -4.5 252 -5.6V-37.9Q252 -38.7 251.7 -39.1Q251.5 -39.5 250.8 -39.6L247.8 -39.7Q247.3 -39.8 247 -40.1Q246.7 -40.4 246.7 -40.9Q246.7 -41.4 247.1 -41.7Q247.4 -42 248.2 -42.3L259.7 -45.7Q261.2 -46.2 261.9 -46.4Q262.7 -46.6 263.1 -46.6Q263.8 -46.6 264.2 -46.1Q264.6 -45.6 264.7 -44.5ZM292.7 -42.4 289.4 -43.2Q288.7 -43.4 288.3 -43.7Q288 -44.1 288 -44.5Q288 -45.1 288.4 -45.5Q288.9 -45.8 289.5 -45.8H293.2Q293.9 -45.8 294.5 -46.1Q295.1 -46.4 295.6 -47.1L302.9 -55.6Q303.7 -56.4 304.3 -56.8Q304.9 -57.2 305.6 -57.2Q306.3 -57.2 306.7 -56.8Q307.1 -56.3 307.1 -55.5V-13.1Q307.1 -9.2 308.5 -7.3Q309.9 -5.5 312.5 -5.5Q313.9 -5.5 314.9 -6Q315.9 -6.5 316.5 -7.3Q317.2 -8.1 317.8 -8.9Q318.4 -9.8 319 -10.5Q319.4 -10.7 319.8 -10.4Q320.2 -10.1 320.1 -9.3Q319.7 -6.2 318.1 -4Q316.4 -1.7 313.6 -0.4Q310.9 1 307.2 1Q301 1 297.6 -2.1Q294.2 -5.1 294.2 -11.2V-40.3Q294.2 -41.2 293.8 -41.7Q293.5 -42.2 292.7 -42.4ZM302.4 -42.6 302.6 -45.8H318.3Q319.1 -45.8 319.5 -45.5Q319.9 -45.2 319.9 -44.6Q319.9 -43.8 319.1 -43.2Q318.2 -42.6 316.4 -42.6ZM336.3 -27.8H364L364.2 -24.5H336ZM340.8 -1.4Q340.8 -0.8 340.3 -0.4Q339.9 0 338.9 0H323.1Q322.2 0 321.7 -0.4Q321.3 -0.8 321.3 -1.4Q321.3 -1.9 321.6 -2.2Q321.9 -2.6 322.5 -2.9L324.3 -3.5Q325.8 -4.2 327 -5.6Q328.2 -7.1 329.2 -10.4L345.3 -62Q345.9 -64.1 345.5 -65.2Q345.1 -66.2 343.4 -66.9Q342.4 -67.3 342 -67.7Q341.5 -68 341.5 -68.6Q341.5 -69.3 342 -69.7Q342.5 -70 343.4 -70H365.6Q366.6 -70 367 -69.7Q367.5 -69.3 367.5 -68.6Q367.5 -68 367.1 -67.7Q366.7 -67.2 365.7 -66.9Q364.4 -66.6 364.2 -66Q363.9 -65.4 364.4 -63.9L382.8 -7.2Q383.4 -5.3 384.2 -4.4Q385.1 -3.5 386.6 -3.1Q387.5 -2.8 387.8 -2.4Q388.2 -2 388.2 -1.4Q388.2 -0.8 387.7 -0.4Q387.2 0 386.3 0H364.2Q363.3 0 362.8 -0.4Q362.3 -0.8 362.3 -1.4Q362.3 -2 362.7 -2.3Q363 -2.6 363.8 -2.9L366.4 -3.4Q367.7 -3.8 367.8 -4.5Q367.9 -5.3 367.4 -7L349 -64.4L350.4 -66L333.3 -10.7Q332.6 -8.7 332.9 -7.2Q333.1 -5.9 334.2 -5Q335.3 -4 337.2 -3.4L339.4 -2.9Q340.1 -2.6 340.4 -2.3Q340.8 -2 340.8 -1.4ZM414.6 -5.8Q414.6 -4.9 415.1 -4.4Q415.7 -3.9 416.8 -3.6L420.2 -3Q421.6 -2.6 421.6 -1.4Q421.6 -0.8 421.1 -0.4Q420.7 0 419.8 0H394.6Q393.6 0 393.1 -0.4Q392.7 -0.8 392.7 -1.4Q392.7 -2.6 394.1 -3L397.5 -3.6Q398.6 -3.9 399.2 -4.4Q399.8 -4.9 399.8 -5.8V-64.2Q399.8 -65.1 399.2 -65.6Q398.6 -66.2 397.5 -66.4L394.1 -67Q392.7 -67.5 392.7 -68.6Q392.7 -69.2 393.1 -69.6Q393.6 -70 394.6 -70H419.8Q420.7 -70 421.1 -69.6Q421.6 -69.2 421.6 -68.6Q421.6 -67.5 420.2 -67L416.8 -66.4Q415.7 -66.2 415.1 -65.6Q414.6 -65.1 414.6 -64.2Z"></path></svg>
+          <span id="footer-tagline">· Conseil, tableaux de bord et automatisation administrative pour PME · Lyon</span>
+        </div>
+        <div id="footer-right" class="font-mono-tag uppercase text-[#5E6978]">VOS COMPTES · VOS DONNÉES · RÉVERSIBLE</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const ICONS = {
+      "scan-search": '<svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg>',
+      "activity": '<svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      "bot": '<svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>',
+      "layers": '<svg class="h-5 w-5 text-[#3A4656]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      "check": '<svg class="mt-1 h-4 w-4 shrink-0 text-[#4E7A68]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>'
+    };
+
+    const CONTENT = {
+      fr: {
+        navSub: "· Tableaux de bord & automatisation PME · Lyon",
+        btnHidePrices: "Masquer les tarifs",
+        btnShowPrices: "Afficher les tarifs",
+        btnDownload: "Télécharger / PDF",
+        heroTag: "TABLEAUX DE BORD & AUTOMATISATION · INSTALLÉS CHEZ VOUS",
+        heroTitle: "Vos chiffres à jour sans ressaisie sur Excel. Vos tâches répétitives automatisées.",
+        heroSub: "KurtAI relie vos exports existants (gestion, comptabilité, fichiers Excel, devis, SAV) à des tableaux de bord fiables et à des assistants installés sur vos propres comptes.",
+        heroCta1: "Découvrir les bases pré-packagées",
+        heroCta2: "Notre approche",
+        p1Tag: "01 · RAPIDE",
+        p1Title: "Premiers résultats dès 2 jours",
+        p1Desc: "Pas de projet informatique interminable : nous partons de vos fichiers actuels.",
+        p2Tag: "02 · CHEZ VOUS",
+        p2Title: "Installé sur vos propres comptes",
+        p2Desc: "Vos accès, vos données, une seule brique à héberger à coût modéré annoncé d'avance.",
+        p3Tag: "03 · FIABLE",
+        p3Title: "Aucun chiffre inventé",
+        p3Desc: "Les calculs sont reproductibles et traçables jusqu'à vos sources ; vous validez avant envoi.",
+        archTag: "PRINCIPE DE FONCTIONNEMENT",
+        archTitle: "Vos données restent chez vous, l'outil fait le tri et les calculs",
+        archBadge: "3 ÉTAPES SIMPLES",
+        s1Tag: "ÉTAPE 1 · VOS DONNÉES",
+        s1Title: "Vos fichiers et logiciels actuels",
+        s1Desc: "Exports de gestion commerciale, comptabilité, fichiers Excel, demandes clients ou planning SAV, sans changer vos outils.",
+        s2Tag: "ÉTAPE 2 · TRAITEMENT KURTAI",
+        s2Title: "Calculs reproductibles, l'IA rédige",
+        s2Desc: "Les chiffres (marges, stocks, encours) sont calculés par programme de façon traçable. L'assistant rédige ou classe les textes.",
+        s3Tag: "ÉTAPE 3 · VOTRE VALIDATION",
+        s3Title: "Vous gardez le dernier mot",
+        s3Desc: "Tableaux de bord à jour et projets de devis ou réponses préparés : rien n'est envoyé ou validé sans votre accord.",
+        pkgTag: "NOS BASES PRÉ-PACKAGÉES",
+        pkgTitle: "Des bases claires, ajustées sur devis selon votre périmètre",
+        parcours: "PARCOURS : DIAGNOSTIC → BASE PRÉ-PACKAGÉE → SUR MESURE",
+        caseTag: "EXEMPLE ILLUSTRATIF · PME NÉGOCE / INDUSTRIE (35 SALARIÉS)",
+        caseFormula: "BASE PULSE · 3 JOURS D'INTERVENTION",
+        caseBeforeLbl: "AVANT",
+        caseBeforeTxt: "6 heures par semaine passées à croiser manuellement les exports de facturation, les stocks et les retards de paiement sur Excel.",
+        caseAfterLbl: "APRÈS MISE EN PLACE",
+        caseAfterTxt: "Un tableau de bord actualisé automatiquement avec suivi du chiffre d'affaires, des marges par famille et des alertes impayés.",
+        caseGainLbl: "IMPACT CONSTATÉ (EXEMPLE TYPE)",
+        caseGainNum: "~24 h / mois économisées",
+        caseGainSub: "Clôture mensuelle raccourcie de 3 jours et visibilité immédiate sur les marges.",
+        careTag: "SUIVI & TRANQUILLITÉ (OPTIONNEL)",
+        careTitle: "Vous restez autonome, avec un suivi léger si vous le souhaitez",
+        careBadge: "SANS ENGAGEMENT DE DURÉE",
+        careItems: [
+          { tag: "SUIVI LÉGER · MENSUEL", name: "Care Essentiel", price: "190 €", unit: "HT / mois", desc: "Vérification du bon fonctionnement, veille sur les mises à jour et 1 heure d'ajustements incluse chaque mois." },
+          { tag: "SUIVI & AJUSTEMENTS · MENSUEL", name: "Care Plus", price: "250 €", unit: "HT / mois", desc: "Care Essentiel + 2 heures d'ajustements mensuels et un point téléphonique de 30 minutes chaque mois." },
+          { tag: "À LA DEMANDE · SANS ABONNEMENT", name: "Évolutions à la carte", price: "350 €", unit: "HT / demi-journée", desc: "Ajout d'un nouveau fichier source, d'un indicateur ou d'une nouvelle règle métier sur devis court." }
+        ],
+        aboutTag: "L'EXPERTISE KURTAI · BASÉ À LYON",
+        aboutTitle: "La finance d'entreprise d'abord, l'informatique ensuite.",
+        aboutBio: "KurtAI est né de plus de dix ans de pratique au sein de directions financières de groupes internationaux (contrôle de gestion, FP&A, data). Nous parlons le langage de votre compte de résultat avant de parler d'outils : marges, stocks, clôtures, prévisions. Un seul interlocuteur, du diagnostic à la mise en service.",
+        aboutContTitle: "CONTINUITÉ GARANTIE · AUCUNE DÉPENDANCE",
+        aboutContText: "Tout est installé sur vos propres comptes, avec des outils standards et une documentation claire remise à la livraison. Tout est documenté et peut être repris facilement par le prestataire technique de votre choix.",
+        contactTag: "CONTACT DIRECT",
+        contactTitle: "Échangeons 20 minutes sur vos fichiers",
+        contactSub: "Basé à Lyon · Intervention à distance ou sur place selon le besoin.",
+        contactRdv: "Premier échange découverte (20 min)",
+        legalLine: "KurtAI · Lyon — Mentions légales complètes et numéro SIRET communiqués sur chaque devis.",
+        condTitle: "Modalités de travail et conditions commerciales",
+        condItems: [
+          "• Tous les montants sont indiqués en euros HT à titre de base de départ pré-packagée (TVA applicable selon régime en vigueur) et confirmés par un devis précis selon votre périmètre.",
+          "• Acompte de 40 % à la commande ; solde à la livraison (validation réputée acquise 8 jours après livraison sans réserve écrite).",
+          "• Validité des devis : 30 jours. Le montant du Diagnostic est intégralement déduit si vous signez un assistant (Core) ou un pack complet (360) sous 30 jours.",
+          "• Délais exprimés en jours d'intervention effectifs à réception de vos fichiers et accès conformes aux prérequis.",
+          "• Confidentialité et RGPD : contrat de sous-traitance (article 28 RGPD) signé et utilisation uniquement d'offres API professionnelles dont les conditions excluent l'entraînement sur vos données."
+        ],
+        footerTagline: "· Conseil, tableaux de bord et automatisation administrative pour PME · Lyon",
+        footerRight: "VOS COMPTES · VOS DONNÉES · RÉVERSIBLE",
+        nonIncSummary: "Frais externes non inclus",
+        fromLabel: "À partir de",
+        refLabel: "au lieu de",
+        mockupBadge: "Aperçu maquette · Données fictives",
+        mockupKpi1: "CA Cumulé YTD",
+        mockupKpi2: "Marge Brute",
+        mockupKpi3: "Alertes Stock",
+        packages: [
+          {
+            tag: "DÉCOUVERTE · BASE 2 JOURS",
+            icon: "scan-search",
+            name: "Diagnostic et maquette",
+            code: "Base Spark",
+            sub: "Tester concrètement sur vos propres fichiers",
+            price: "1 200 €",
+            refPrice: null,
+            unit: "HT",
+            forfaitLine: "Base pré-packagée · 2 jours · Ajustée selon le nombre de fichiers",
+            bullets: [
+              "Analyse d'un besoin précis et de vos exports gestion / Excel.",
+              "Mise au propre d'un échantillon de vos vraies données.",
+              "Réalisation d'une première maquette fonctionnelle testée ensemble.",
+              "Chiffrage sur mesure du déploiement avant d'aller plus loin."
+            ],
+            ideal: "Idéal pour : cadrer le périmètre exact sans risque. Montant déduit si vous signez Core ou 360 sous 30 jours.",
+            nonInc: "Non inclus : mise en service complète pour toute l'équipe."
+          },
+          {
+            recommended: "RECOMMANDÉ POUR DÉMARRER",
+            tag: "PILOTAGE · BASE 3 JOURS",
+            icon: "activity",
+            name: "Tableaux de bord et chiffres clés",
+            code: "Base Pulse",
+            sub: "Vos indicateurs à jour sans ressaisie Excel",
+            price: "1 900 €",
+            refPrice: null,
+            unit: "HT",
+            forfaitLine: "Base pré-packagée · dès 3 jours · Sur devis selon sources",
+            hasMockup: true,
+            bullets: [
+              "Connexion de 2 sources de base (extensible sur devis selon vos fichiers).",
+              "1 tableau de bord clair pour suivre l'activité en un coup d'œil.",
+              "Jusqu'à 8 indicateurs clés : chiffre d'affaires, marges, stocks, impayés.",
+              "Chiffres reproductibles et traçables jusqu'à vos écritures sources."
+            ],
+            ideal: "Idéal pour : dirigeants et responsables administratifs (périmètre modulable selon vos exports).",
+            nonInc: "Non inclus : hébergement dédié (~20–25 €/mois), consommation IA et sources additionnelles."
+          },
+          {
+            tag: "GAIN DE TEMPS · BASE 5 JOURS",
+            icon: "bot",
+            name: "Assistant administratif et devis",
+            code: "Base Core",
+            sub: "Automatiser une tâche répétitive au quotidien",
+            price: "3 900 €",
+            refPrice: null,
+            unit: "HT",
+            forfaitLine: "Base pré-packagée · dès 5 jours · Sur devis selon règles métier",
+            bullets: [
+              "1 assistant dédié (pré-chiffrage devis, tri demandes SAV, saisie factures).",
+              "Relié à vos outils existants (2 logiciels de base, extensible sur mesure).",
+              "Validation humaine systématique avant tout envoi ou écriture.",
+              "Guide d'utilisation simple et documentation complète inclus."
+            ],
+            ideal: "Idéal pour : soulager l'administratif, le chiffrage ou le suivi client au quotidien.",
+            nonInc: "Non inclus : hébergement dédié (~20–25 €/mois), consommation IA et connecteurs additionnels."
+          },
+          {
+            tag: "COMPLET · BASE 10 JOURS",
+            icon: "layers",
+            name: "Pack pilotage + assistant",
+            code: "Base 360",
+            sub: "Tableaux de bord + automatisation + formation",
+            price: "6 500 €",
+            refPrice: "7 200 € HT",
+            unit: "HT",
+            forfaitLine: "Base pré-packagée · dès 10 jours · Sur devis selon périmètre",
+            bullets: [
+              "L'ensemble de la base Tableaux de bord et chiffres clés (Pulse).",
+              "L'ensemble de la base Assistant administratif et devis (Core).",
+              "2 jours dédiés à la formation de vos équipes et à la prise en main.",
+              "1er mois de suivi Care Essentiel inclus + remise de tous vos accès."
+            ],
+            ideal: "Idéal pour : moderniser durablement le suivi financier et le quotidien administratif.",
+            nonInc: "Non inclus : hébergement dédié (~20–25 €/mois), consommation IA et suivi au-delà du 1er mois."
+          }
+        ]
+      },
+      en: {
+        navSub: "· Performance dashboards & admin automation for SMEs · Lyon",
+        btnHidePrices: "Hide pricing",
+        btnShowPrices: "Show pricing",
+        btnDownload: "Download / PDF",
+        heroTag: "PERFORMANCE DASHBOARDS & AUTOMATION · INSTALLED ON YOUR ACCOUNTS",
+        heroTitle: "Up-to-date numbers without Excel re-entry. Repetitive admin tasks automated.",
+        heroSub: "KurtAI connects your existing exports (ERP, accounting, Excel files, quotes, support) to reliable dashboards and assistants installed directly on your own accounts.",
+        heroCta1: "Explore pre-packaged bases",
+        heroCta2: "Our approach",
+        p1Tag: "01 · FAST",
+        p1Title: "First deliverables in 2 working days",
+        p1Desc: "No endless IT projects: we start directly from your current files.",
+        p2Tag: "02 · IN YOUR HANDS",
+        p2Title: "Installed on your own accounts",
+        p2Desc: "Your credentials, your data, a single light component to host with transparent monthly cost.",
+        p3Tag: "03 · RELIABLE",
+        p3Title: "No fabricated figures",
+        p3Desc: "Figures are reproducible and traceable back to source files; you validate before sending.",
+        archTag: "HOW IT WORKS",
+        archTitle: "Your data stays yours; software handles calculations, AI handles drafting",
+        archBadge: "3 SIMPLE STEPS",
+        s1Tag: "STEP 1 · YOUR DATA",
+        s1Title: "Your current files and software",
+        s1Desc: "ERP exports, accounting, Excel spreadsheets, customer inquiries, or service schedules—without replacing your tools.",
+        s2Tag: "STEP 2 · KURTAI PROCESSING",
+        s2Title: "Reproducible math, AI drafts text",
+        s2Desc: "Financial figures (margins, stock, overdue invoices) are computed reproducibly by code. The assistant drafts or classifies text.",
+        s3Tag: "STEP 3 · YOUR APPROVAL",
+        s3Title: "You keep the final say",
+        s3Desc: "Up-to-date dashboards and draft quotes or replies: nothing is sent or posted without your explicit approval.",
+        pkgTag: "PRE-PACKAGED STARTING BASES",
+        pkgTitle: "Clear starting packages, tailored by quote to your exact scope",
+        parcours: "PATH: DIAGNOSTIC → PRE-PACKAGED BASE → TAILORED QUOTE",
+        caseTag: "ILLUSTRATIVE CASE · DISTRIBUTION / INDUSTRIAL SME (35 STAFF)",
+        caseFormula: "PULSE BASE · 3 WORKING DAYS",
+        caseBeforeLbl: "BEFORE",
+        caseBeforeTxt: "6 hours every week spent manually cross-checking billing exports, stock levels, and overdue invoices in Excel.",
+        caseAfterLbl: "AFTER DEPLOYMENT",
+        caseAfterTxt: "An automatically updated dashboard tracking revenue, product-family margins, and overdue invoice alerts.",
+        caseGainLbl: "OBSERVED IMPACT (TYPICAL EXAMPLE)",
+        caseGainNum: "~24 hrs / month saved",
+        caseGainSub: "Monthly closing shortened by 3 days with immediate visibility on margins.",
+        careTag: "CARE & UPDATES (OPTIONAL)",
+        careTitle: "Stay independent, with light ongoing support if desired",
+        careBadge: "NO LONG-TERM LOCK-IN",
+        careItems: [
+          { tag: "LIGHT CARE · MONTHLY", name: "Care Essential", price: "€190", unit: "excl. VAT / mo", desc: "Execution monitoring, API update watch, and 1 hour of minor adjustments included per month." },
+          { tag: "CARE & TUNING · MONTHLY", name: "Care Plus", price: "€250", unit: "excl. VAT / mo", desc: "Care Essential + 2 hours of monthly adjustments and a 30-minute review call every month." },
+          { tag: "ON DEMAND · NO SUBSCRIPTION", name: "On-demand evolutions", price: "€350", unit: "excl. VAT / half-day", desc: "Add a new source file, KPI, or business rule on a short tailored quote." }
+        ],
+        aboutTag: "KURTAI EXPERTISE · BASED IN LYON",
+        aboutTitle: "Corporate finance first, software second.",
+        aboutBio: "KurtAI was built on over ten years of practice within international corporate finance teams (controlling, FP&A, data). We speak the language of your P&L before talking about tools: margins, inventory, closings, forecasts. One single point of contact from diagnostic to handover.",
+        aboutContTitle: "CONTINUITY GUARANTEED · ZERO LOCK-IN",
+        aboutContText: "Everything runs on your own accounts using standard tools and clear handover documentation. Fully documented so any technical provider of your choice can take over smoothly.",
+        contactTag: "DIRECT CONTACT",
+        contactTitle: "Let's spend 20 minutes reviewing your files",
+        contactSub: "Based in Lyon · Remote or on-site delivery as needed.",
+        contactRdv: "20-minute introductory call",
+        legalLine: "KurtAI · Lyon — Full legal details and registration number provided on every quote.",
+        condTitle: "Working terms and commercial conditions",
+        condItems: [
+          "• All prices are stated in EUR excluding VAT as pre-packaged starting bases (applicable VAT according to tax status) and confirmed by a tailored quote.",
+          "• 40% deposit upon order; 60% balance upon delivery (acceptance deemed granted 8 days after delivery absent written reservations).",
+          "• Quote validity: 30 days. The Diagnostic fee is fully credited if you sign Core or 360 within 30 days.",
+          "• Timelines are stated in effective working days upon receipt of agreed files and access.",
+          "• Confidentiality & GDPR: formal Data Processing Agreement (GDPR Art. 28) signed; only enterprise/API tiers excluding model training on your data are used."
+        ],
+        footerTagline: "· Financial dashboards and practical admin automation for SMEs · Lyon",
+        footerRight: "YOUR ACCOUNTS · YOUR DATA · REVERSIBLE",
+        nonIncSummary: "External costs not included",
+        fromLabel: "Starting from",
+        refLabel: "instead of",
+        mockupBadge: "Dashboard preview · Sample figures",
+        mockupKpi1: "YTD Revenue",
+        mockupKpi2: "Gross Margin",
+        mockupKpi3: "Stock Alerts",
+        packages: [
+          {
+            tag: "DISCOVERY · 2-DAY BASE",
+            icon: "scan-search",
+            name: "Diagnostic and prototype",
+            code: "Spark Base",
+            sub: "Test concretely on your own files",
+            price: "€1,200",
+            refPrice: null,
+            unit: "excl. VAT",
+            forfaitLine: "Pre-packaged base · 2 working days · Tailored to file count",
+            bullets: [
+              "Review of one workflow and your ERP / Excel exports.",
+              "Cleanup of a sample of your real business data.",
+              "Working prototype tested together on your actual use case.",
+              "Tailored quote and time-saved estimate before going further."
+            ],
+            ideal: "Ideal for: scoping your exact need with zero risk. Credited if you sign Core or 360 within 30 days.",
+            nonInc: "Not included: full team production rollout."
+          },
+          {
+            recommended: "RECOMMENDED TO START",
+            tag: "DASHBOARDS · 3-DAY BASE",
+            icon: "activity",
+            name: "Performance dashboards and KPIs",
+            code: "Pulse Base",
+            sub: "Up-to-date indicators without Excel re-entry",
+            price: "€1,900",
+            refPrice: null,
+            unit: "excl. VAT",
+            forfaitLine: "Pre-packaged base · from 3 working days · Quoted to scope",
+            hasMockup: true,
+            bullets: [
+              "Connect 2 baseline sources (expandable by quote to match your files).",
+              "1 clear dashboard to track business performance at a glance.",
+              "Up to 8 KPIs: revenue, margins, stock, overdue invoices, variances.",
+              "Reproducible figures traceable back to your source records."
+            ],
+            ideal: "Ideal for: business owners and finance managers (flexible scope based on your exports).",
+            nonInc: "Not included: dedicated hosting (~€20–25/mo), AI usage, and additional sources."
+          },
+          {
+            tag: "TIME SAVER · 5-DAY BASE",
+            icon: "bot",
+            name: "Admin and quote assistant",
+            code: "Core Base",
+            sub: "Automate a repetitive daily task",
+            price: "€3,900",
+            refPrice: null,
+            unit: "excl. VAT",
+            forfaitLine: "Pre-packaged base · from 5 working days · Quoted to rules",
+            bullets: [
+              "1 dedicated assistant (quote pre-costing, support triage, invoice entry).",
+              "Connected to your existing tools (2 baseline apps, expandable to fit).",
+              "Mandatory human validation before any external send or write.",
+              "Plain-language user guide and full documentation included."
+            ],
+            ideal: "Ideal for: relieving daily admin, quoting, or customer follow-up workload.",
+            nonInc: "Not included: dedicated hosting (~€20–25/mo), AI usage, and extra connectors."
+          },
+          {
+            tag: "COMPLETE · 10-DAY BASE",
+            icon: "layers",
+            name: "Dashboards + assistant pack",
+            code: "360 Base",
+            sub: "Performance dashboards + automation + team training",
+            price: "€6,500",
+            refPrice: "€7,200 excl. VAT",
+            unit: "excl. VAT",
+            forfaitLine: "Pre-packaged base · from 10 working days · Quoted to scope",
+            bullets: [
+              "Full Performance dashboards and KPIs base (Pulse).",
+              "Full Admin and quote assistant base (Core).",
+              "2 dedicated days for team training and smooth handover.",
+              "1st month of Essential Care included + full credential handover."
+            ],
+            ideal: "Ideal for: sustainably upgrading both financial tracking and daily admin.",
+            nonInc: "Not included: dedicated hosting (~€20–25/mo), AI usage, and care after month 1."
+          }
+        ]
+      }
+    };
+
+    let currentLang = "fr";
+    let showPrices = true;
+
+    function renderCatalogue() {
+      const t = CONTENT[currentLang] || CONTENT.fr;
+      document.documentElement.lang = currentLang;
+
+      const setTxt = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = v;
+      };
+
+      setTxt("nav-subtitle", t.navSub);
+      setTxt("btn-toggle-prices", showPrices ? t.btnHidePrices : t.btnShowPrices);
+      setTxt("btn-download-clean", t.btnDownload);
+      setTxt("hero-tag", t.heroTag);
+      setTxt("hero-title", t.heroTitle);
+      setTxt("hero-sub", t.heroSub);
+      setTxt("hero-cta-primary", t.heroCta1);
+      setTxt("hero-cta-secondary", t.heroCta2);
+      setTxt("p1-tag", t.p1Tag);
+      setTxt("p1-title", t.p1Title);
+      setTxt("p1-desc", t.p1Desc);
+      setTxt("p2-tag", t.p2Tag);
+      setTxt("p2-title", t.p2Title);
+      setTxt("p2-desc", t.p2Desc);
+      setTxt("p3-tag", t.p3Tag);
+      setTxt("p3-title", t.p3Title);
+      setTxt("p3-desc", t.p3Desc);
+      setTxt("arch-tag", t.archTag);
+      setTxt("arch-title", t.archTitle);
+      setTxt("arch-badge", t.archBadge);
+      setTxt("s1-tag", t.s1Tag);
+      setTxt("s1-title", t.s1Title);
+      setTxt("s1-desc", t.s1Desc);
+      setTxt("s2-tag", t.s2Tag);
+      setTxt("s2-title", t.s2Title);
+      setTxt("s2-desc", t.s2Desc);
+      setTxt("s3-tag", t.s3Tag);
+      setTxt("s3-title", t.s3Title);
+      setTxt("s3-desc", t.s3Desc);
+      setTxt("pkg-tag", t.pkgTag);
+      setTxt("pkg-title", t.pkgTitle);
+      setTxt("parcours-label", t.parcours);
+      setTxt("case-tag", t.caseTag);
+      setTxt("case-formula", t.caseFormula);
+      setTxt("case-before-lbl", t.caseBeforeLbl);
+      setTxt("case-before-txt", t.caseBeforeTxt);
+      setTxt("case-after-lbl", t.caseAfterLbl);
+      setTxt("case-after-txt", t.caseAfterTxt);
+      setTxt("case-gain-lbl", t.caseGainLbl);
+      setTxt("case-gain-num", t.caseGainNum);
+      setTxt("case-gain-sub", t.caseGainSub);
+      setTxt("care-tag", t.careTag);
+      setTxt("care-title", t.careTitle);
+      setTxt("care-badge", t.careBadge);
+      setTxt("about-tag", t.aboutTag);
+      setTxt("about-title", t.aboutTitle);
+      setTxt("about-bio", t.aboutBio);
+      setTxt("about-cont-title", t.aboutContTitle);
+      setTxt("about-cont-text", t.aboutContText);
+      setTxt("contact-tag", t.contactTag);
+      setTxt("contact-title", t.contactTitle);
+      setTxt("contact-sub", t.contactSub);
+      setTxt("contact-rdv", t.contactRdv);
+      setTxt("legal-line", t.legalLine);
+      setTxt("cond-title", t.condTitle);
+      setTxt("footer-tagline", t.footerTagline);
+      setTxt("footer-right", t.footerRight);
+
+      const btnFr = document.getElementById("btn-lang-fr");
+      const btnEn = document.getElementById("btn-lang-en");
+      if (btnFr && btnEn) {
+        btnFr.className = currentLang === "fr" ? "rounded-[6px] bg-[#1C2430] px-2.5 py-1 font-mono-tag text-white" : "rounded-[6px] px-2.5 py-1 font-mono-tag text-[#5E6978]";
+        btnEn.className = currentLang === "en" ? "rounded-[6px] bg-[#1C2430] px-2.5 py-1 font-mono-tag text-white" : "rounded-[6px] px-2.5 py-1 font-mono-tag text-[#5E6978]";
+      }
+
+      const pkgGrid = document.getElementById("packages-grid");
+      if (pkgGrid) {
+        pkgGrid.innerHTML = t.packages.map((p) => {
+          const isReco = Boolean(p.recommended);
+          const mockupHtml = p.hasMockup
+            ? `<div class="mt-3 rounded-[8px] border border-[#E3E1DA] bg-[#F7F6F2] p-2.5">
+                <div class="flex items-center justify-between font-mono-tag text-[9px] uppercase text-[#5E6978]">
+                  <span>${t.mockupBadge}</span>
+                  <span class="text-[#3D6354]">● LIVE</span>
+                </div>
+                <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-left">
+                  <div class="rounded bg-white p-1.5 border border-[#E3E1DA]">
+                    <div class="text-[9px] text-[#5E6978]">${t.mockupKpi1}</div>
+                    <div class="font-mono-num text-[12px] text-[#1C2430]">1 420 k€</div>
+                  </div>
+                  <div class="rounded bg-white p-1.5 border border-[#E3E1DA]">
+                    <div class="text-[9px] text-[#5E6978]">${t.mockupKpi2}</div>
+                    <div class="font-mono-num text-[12px] text-[#3D6354]">38,4 %</div>
+                  </div>
+                  <div class="rounded bg-white p-1.5 border border-[#E3E1DA]">
+                    <div class="text-[9px] text-[#5E6978]">${t.mockupKpi3}</div>
+                    <div class="font-mono-num text-[12px] text-[#A65A17]">3 réf.</div>
+                  </div>
+                </div>
+              </div>`
+            : "";
+
+          return `
+            <article class="flex flex-col justify-between rounded-[12px] bg-white p-6 ${isReco ? "border-2 border-[#4E7A68]" : "border border-[#E3E1DA]"}">
+              <div>
+                ${isReco ? `<div class="mb-2"><span class="inline-block rounded-[6px] bg-[#A65A17] px-2.5 py-1 font-mono-tag uppercase text-white">${p.recommended}</span></div>` : ""}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-[6px] bg-[#E8F0EC] px-2.5 py-1 font-mono-tag uppercase text-[#3D6354]">${p.tag}</span>
+                  ${ICONS[p.icon] || ""}
+                </div>
+                <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-[21px] leading-[28px] text-[#1C2430]">${p.name}</h3>
+                  <span class="font-mono-tag uppercase text-[#5E6978]">${p.code}</span>
+                </div>
+                <p class="mt-0.5 text-[14px] leading-[22px] text-[#5E6978]">${p.sub}</p>
+
+                <div class="my-4 border-y border-dashed border-[#E3E1DA] py-3">
+                  <div class="price-amount-only">
+                    <div class="font-mono-tag text-[10px] uppercase text-[#5E6978]">${t.fromLabel} ${p.refPrice ? `<span class="ml-1 line-through">${t.refLabel} ${p.refPrice}</span>` : ""}</div>
+                    <div class="mt-0.5 flex items-baseline gap-1.5">
+                      <span class="font-mono-num text-[32px] leading-[36px] text-[#1C2430]">${p.price}</span>
+                      <span class="text-[13px] text-[#5E6978]">${p.unit}</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 text-[13px] leading-[20px] text-[#3A4656]">${p.forfaitLine}</div>
+                </div>
+
+                <ul class="space-y-2 text-[14px] leading-[22px] text-[#1C2430]">
+                  ${p.bullets.map((b) => `<li class="flex items-start gap-2">${ICONS.check}<span>${b}</span></li>`).join("")}
+                </ul>
+                ${mockupHtml}
+              </div>
+
+              <div class="mt-5 space-y-2">
+                <div class="rounded-[8px] border border-[#E3E1DA] bg-[#F7F6F2] p-3 text-[13px] leading-[20px] text-[#3A4656]">
+                  ${p.ideal}
+                </div>
+                <details class="text-[13px] leading-[20px] text-[#3D6354]">
+                  <summary class="cursor-pointer font-medium hover:underline">${t.nonIncSummary}</summary>
+                  <p class="mt-1 text-[#5E6978]">${p.nonInc}</p>
+                </details>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      const careGrid = document.getElementById("care-grid");
+      if (careGrid) {
+        careGrid.innerHTML = t.careItems.map((c) => `
+          <div class="rounded-[12px] border border-[#E3E1DA] bg-[#F7F6F2] p-4">
+            <span class="font-mono-tag uppercase text-[#3D6354]">${c.tag}</span>
+            <h3 class="font-display mt-1.5 text-[19px] leading-[26px] text-[#1C2430]">${c.name}</h3>
+            <div class="price-amount-only mt-2 flex items-baseline gap-1.5">
+              <span class="font-mono-num text-[24px] leading-[30px] text-[#1C2430]">${c.price}</span>
+              <span class="text-[13px] text-[#5E6978]">${c.unit}</span>
+            </div>
+            <p class="mt-2 text-[13px] leading-[20px] text-[#3A4656]">${c.desc}</p>
+          </div>`).join("");
+      }
+
+      const condList = document.getElementById("cond-list");
+      if (condList) {
+        condList.innerHTML = t.condItems.map((item) => `<li>${item}</li>`).join("");
+      }
+    }
+
+    document.getElementById("btn-lang-fr")?.addEventListener("click", () => {
+      currentLang = "fr";
+      renderCatalogue();
+    });
+
+    document.getElementById("btn-lang-en")?.addEventListener("click", () => {
+      currentLang = "en";
+      renderCatalogue();
+    });
+
+    document.getElementById("btn-toggle-prices")?.addEventListener("click", () => {
+      showPrices = !showPrices;
+      document.body.classList.toggle("hide-prices", !showPrices);
+      renderCatalogue();
+    });
+
+    document.getElementById("btn-download-clean")?.addEventListener("click", () => {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
+      clone.querySelectorAll("script").forEach((s) => {
+        if (s.src && (s.src.includes("firebase") || s.src.includes("gstatic"))) s.remove();
+      });
+      const cleanHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const fname = currentLang === "en" ? "KurtAI-SME-Brochure-EN.html" : "KurtAI-Plaquette-PME-FR.html";
+      try {
+        const blob = new Blob([cleanHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      } catch (e) {}
+      document.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
+      try { window.print(); } catch (e) {}
+    });
+
+    renderCatalogue();
+  </script>
+
+</body></html>
