@@ -176,7 +176,8 @@ const calme = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const ajuste = (r = document) => $$("textarea", r).forEach(t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; });
 addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") ajuste(e.target.parentNode); });
 addEventListener("resize", () => ajuste());
-if (document.fonts) document.fonts.ready.then(() => ajuste());
+// une police peut arriver après l'affichage, à son premier usage : les colonnes bougent, la zone se remesure
+if (document.fonts) { document.fonts.ready.then(() => ajuste()); document.fonts.addEventListener("loadingdone", () => ajuste()); }
 const dit = t => { const z = $("#dit"); z.textContent = ""; setTimeout(() => { z.textContent = t; }, 60); };
 const vaA = (el, focus = true) => { if (!el) return; el.scrollIntoView({ block: "start", behavior: calme() ? "auto" : "smooth" }); if (focus) { el.tabIndex = -1; el.focus({ preventScroll: true }); } };
 document.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.a === "raz") { location.hash = ""; depart(); scrollTo(0, 0); $("#lancer").focus({ preventScroll: true }); dit("Démonstration remise au début."); } });
