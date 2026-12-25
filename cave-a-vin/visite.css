@@ -1,0 +1,31 @@
+#stage { --ground:#10231B; --main:#B81C42; --second:#F5F2E9; --accent:#D8B04C; --ink:#1C1A17; --soft:#5E574D; --leaf:#1B3A2D; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+.ground { position:absolute; inset:0; background:var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:24px } .words > * { margin:0 }
+@layer film-reset { #stage * { box-sizing:border-box } :is(p,h1,h2,h3,h4,h5,h6):is([class],[style*="position:absolute"],[style*="position: absolute"]) { margin:0 } }
+.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:100px; line-height:1.08; font-weight:400; text-wrap:balance } .sub { font-size:48px; line-height:1.3; text-wrap:balance }
+.v-scene { position:absolute; inset:0 }
+.v-fond { position:absolute; inset:-200px 0; background:radial-gradient(120% 70% at 50% 58%, var(--leaf), var(--ground) 72%) }
+.v-titre { left:80px; right:80px; top:150px; min-height:300px; justify-content:flex-end; text-align:center } .v-titre .sub { color:color-mix(in srgb, var(--second) 82%, var(--ground)) }
+.v-num { align-self:center; width:84px; height:84px; border-radius:50%; background:var(--main); font-size:46px; font-weight:700; line-height:84px; text-align:center }
+.v-carte { position:absolute; left:90px; width:900px; border-radius:44px; overflow:hidden; background:var(--second); color:var(--ink); box-shadow:0 40px 90px color-mix(in srgb, black 45%, transparent) }
+.v-carte img { display:block; width:100% } .v-carte p, .v-rang p, .v-verdict p, .v-compte p { margin:0 } .v-sombre p.v-label { margin-bottom:20px }
+.v-sombre { background:var(--ground); color:var(--second); border:3px solid color-mix(in srgb, var(--second) 22%, transparent); padding:56px 50px }
+.v-sombre > * { margin-bottom:44px } .v-sombre > *:last-child { margin-bottom:0 }
+.v-cadre { position:absolute; border:9px solid var(--accent); border-radius:22px }
+.v-doigt { position:absolute; left:0; top:0; width:150px; height:150px }
+.v-rond { position:absolute; left:0; top:0; width:196px; height:196px; border-radius:50%; border:13px solid var(--second); box-shadow:0 0 0 11px var(--main), 0 0 0 4000px color-mix(in srgb, var(--ground) 46%, transparent) }
+.v-plein { position:absolute; left:0; top:0; width:1080px; height:1920px }
+.v-voile { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 48%, color-mix(in srgb, var(--ground) 92%, transparent) 62%, var(--ground) 78%) }
+.v-champ { position:relative; height:150px; border-radius:30px; border:3px solid color-mix(in srgb, var(--second) 38%, transparent); padding:0 44px; font-size:56px; line-height:144px; background:var(--leaf); white-space:pre }
+.v-label { font-size:42px; font-weight:600; margin-bottom:20px }
+.v-bouton { height:150px; border-radius:30px; background:var(--main); font-size:52px; font-weight:700; line-height:150px; text-align:center }
+.v-rang { position:absolute; left:90px; width:900px; height:290px; border-radius:40px; overflow:hidden; background:var(--second); color:var(--ink); display:flex; align-items:center; gap:40px; padding-right:44px; box-shadow:0 26px 60px color-mix(in srgb, black 40%, transparent) }
+.v-rang img { width:216px; height:290px; object-fit:cover; flex:none } .v-rang div { flex:1; min-width:0 }
+.v-nom { font-family:var(--display, serif); font-size:52px; line-height:1.12 } .v-an { font-family:var(--display, serif); font-size:46px; color:var(--main) } .v-note { font-family:var(--display, serif); font-size:64px; flex:none }
+.v-tag { display:inline-block; background:var(--main); color:var(--second); border-radius:16px; font-size:36px; font-weight:700; padding:8px 22px; margin-bottom:14px }
+.v-mail { padding:52px 56px 60px } .v-mail p { font-size:46px; line-height:1.35; padding:26px 0; border-top:3px solid color-mix(in srgb, var(--ink) 14%, transparent) } .v-mail .v-objet { font-size:52px; font-weight:700; border-top:0; padding-top:0 }
+.v-verdict { position:absolute; left:90px; width:900px; border-radius:40px; background:var(--second); color:var(--ink); padding:44px 50px; box-shadow:0 26px 60px color-mix(in srgb, black 40%, transparent) }
+.v-non { color:var(--soft); display:flex; justify-content:space-between; align-items:center; gap:30px } .v-non b { font-size:44px } .v-non .v-nom { font-size:46px }
+.v-bout { position:absolute; top:640px; width:280px; height:560px; border-radius:36px; object-fit:cover; box-shadow:0 26px 60px color-mix(in srgb, black 45%, transparent) }
+.v-compte { position:absolute; left:0; right:0; top:870px; text-align:center } .v-chiffre { font-family:var(--display, serif); font-size:340px; line-height:1; font-variant-numeric:lining-nums }
+.v-panneau { position:absolute; left:0; right:0; top:1260px; bottom:0; background:var(--ground) }
