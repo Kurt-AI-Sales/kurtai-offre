@@ -97,8 +97,8 @@ W.faire = (() => {
 
   X.end = (r, u, mail) => {
     r.insertAdjacentHTML('beforeend', '<div class="ground"></div><img src="' + u('rack-fin.webp') + '" alt="" style="position:absolute;left:0;top:-180px;width:1080px;height:1440px"><i class="v-rond"></i><div class="v-panneau"></div>'
-      + '<div class="words v-e1" style="left:60px;right:60px;top:1310px;text-align:center;gap:18px"><h2 class="line" style="font-size:150px">Cave à vin</h2></div>'
-      + '<div class="words v-e2" style="left:60px;right:60px;top:1510px;text-align:center;gap:14px"><p class="sub" style="font-size:56px;font-weight:700;color:var(--accent)">Ce skill t\'intéresse\u00A0? Écris-nous.</p>' + (mail ? '<p class="sub">' + mail + '</p>' : '') + '</div>');
+      + '<div class="words v-e1" style="left:60px;right:60px;top:1290px;text-align:center;gap:6px"><h2 class="line" style="font-size:132px">Cave à vin</h2><p class="sub" style="font-size:42px;color:color-mix(in srgb, var(--second) 78%, var(--ground))">Created by KurtAI</p></div>'
+      + '<div class="words v-e2" style="left:60px;right:60px;top:1535px;text-align:center;gap:8px"><p class="sub" style="font-size:56px;font-weight:700;color:var(--accent)">Ce skill t\'intéresse\u00A0? Écris-nous.</p>' + (mail ? '<p class="sub">' + mail + '</p>' : '') + '</div>');
     const q = Q(r);
     return (t) => { const p = O(U(t, 0.5, 0.6)), k = q('.v-rond'); k.style.opacity = p; k.style.transform = 'translate(' + (824 - 98) + 'px,' + (1201 - 98 - 20) + 'px) scale(' + L(1.8, 0.85, p) + ')'; vue(q('.v-e1'), t, -0.4); vue(q('.v-e2'), t, 1.3); };
   };

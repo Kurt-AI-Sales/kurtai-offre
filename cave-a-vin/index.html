@@ -8,7 +8,7 @@
 <meta name="description" content="Une minute et demie pour voir l'app : elle connaît tes bouteilles et te dit laquelle ouvrir ce soir.">
 <title>Cave à vin, la visite</title>
 <meta name="claude:search" content="Visite guidée de l'app Cave à vin, comme une courte vidéo verticale d'une minute et demie. On la lance avec ou sans voix, on met en pause et on passe d'une étape à l'autre : photographier ses bouteilles, choisir un vin pour un plat, le trouver dans la cave, choisir au restaurant, juger une offre, retirer les bouteilles vides. Fond vert sombre, photos de bouteilles. Démo, présentation, tutoriel, vidéo de l'app.">
-<link rel="stylesheet" href="visite.css">
+<link rel="stylesheet" href="visite.css?3">
 <style>
 @font-face{font-family:Marcellus;src:url(marcellus.woff2) format("woff2");font-display:block}
 @font-face{font-family:Cabin;src:url(cabin.woff2) format("woff2");font-weight:400 700;font-display:block}
@@ -19,7 +19,7 @@ body{display:flex;flex-direction:column;align-items:center;height:100dvh;overflo
 #cadre{position:relative;flex:1;min-height:0;width:100%;overflow:hidden}
 #ecran{position:absolute;left:50%;top:0;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
-.sc{position:absolute;inset:0}#stage .v-e2{margin-top:-30px}
+.sc{position:absolute;inset:0}
 nav{width:100%;max-width:560px;padding:10px 16px 14px;flex:none}
 #etapes{display:flex;gap:5px;margin:0 0 10px}
 #etapes button{flex:1;height:26px;padding:11px 0;border:0;background:none;cursor:pointer}
@@ -31,7 +31,7 @@ nav{width:100%;max-width:560px;padding:10px 16px 14px;flex:none}
 #debut{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 24px 3%;z-index:3}
 #debut button{width:100%;max-width:340px;height:52px;font-size:20px}
 #debut button:first-child{background:#B81C42;border-color:#B81C42}
-#fin{position:absolute;left:8%;right:8%;bottom:2.5%;height:56px;border-radius:16px;background:#B81C42;color:#F5F2E9;font:700 21px/56px var(--sans);text-align:center;text-decoration:none;z-index:2}
+#fin{position:absolute;left:8%;right:8%;bottom:2%;height:8.5%;min-height:42px;border-radius:14px;background:#B81C42;color:#F5F2E9;font:700 20px/1 var(--sans);display:flex;align-items:center;justify-content:center;text-decoration:none;z-index:2}
 button:focus-visible,a:focus-visible{outline:3px solid #D8B04C;outline-offset:2px}
 </style>
 </head>
@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #D8B04C;outline-offset:2p
 <div id="etapes"></div>
 <div class="rangee"><button id="pause" aria-label="Pause">Pause</button><button id="voix" aria-pressed="false">Voix</button><a class="mail">Écris-nous</a><a id="video" href="cave-a-vin.mp4" download hidden style="background:none;border-color:rgba(245,242,233,.35)">Vidéo</a></div>
 </nav>
-<script src="visite.js"></script>
+<script src="visite.js?3"></script>
 <script>
 // L'adresse qui reçoit les messages. VIDEO passe à true quand le fichier cave-a-vin.mp4 est à côté de cette page.
 const MAIL = ['mathieu.curtet', 'gmail.com'].join('@'), VIDEO = false;
