@@ -19,7 +19,7 @@ body{display:flex;flex-direction:column;align-items:center;height:100dvh;overflo
 #cadre{position:relative;flex:1;min-height:0;width:100%;overflow:hidden}
 #ecran{position:absolute;left:50%;top:0;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
-.sc{position:absolute;inset:0}
+.sc{position:absolute;inset:0}#stage .v-e2{margin-top:-30px}
 nav{width:100%;max-width:560px;padding:10px 16px 14px;flex:none}
 #etapes{display:flex;gap:5px;margin:0 0 10px}
 #etapes button{flex:1;height:26px;padding:11px 0;border:0;background:none;cursor:pointer}
@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #D8B04C;outline-offset:2p
 <script src="visite.js"></script>
 <script>
 // L'adresse qui reçoit les messages. VIDEO passe à true quand le fichier cave-a-vin.mp4 est à côté de cette page.
-const MAIL = '', VIDEO = false;
+const MAIL = ['mathieu.curtet', 'gmail.com'].join('@'), VIDEO = false;
 const DIT = {
   doubt: "Une cave pleine, et on ne sait jamais laquelle ouvrir. Cette app te le dit.",
   shelf: "Tu prends tes bouteilles en photo. L'app lit les étiquettes, puis te donne la note, le prix, et jusqu'à quand les boire.",
@@ -62,7 +62,7 @@ W.durees.forEach(([id, d]) => {
   const e = document.createElement('div'); e.className = 'sc'; stage.append(e);
   const b = document.createElement('button'); b.innerHTML = '<i><b></b></i>'; b.setAttribute('aria-label', 'Partie ' + (S.length + 1) + ' : ' + DIT[id]); $('#etapes').append(b);
   const n = S.length; b.onclick = () => aller(n);
-  S.push({ id, e, d, s: tot, f: W.faire(id, e, (n) => 'img/' + n, ''), b: b.querySelector('b') }); tot += d;
+  S.push({ id, e, d, s: tot, f: W.faire(id, e, (n) => 'img/' + n, MAIL), b: b.querySelector('b') }); tot += d;
 });
 const lien = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Le skill Cave à vin') + '&body=' + encodeURIComponent("Bonjour,\n\nJ'ai vu la visite de Cave à vin et le skill m'intéresse.\n\n");
 document.querySelectorAll('.mail').forEach((a) => { a.href = lien; }); document.body.classList.toggle('sans-mail', !MAIL); $('#video').hidden = !VIDEO;
