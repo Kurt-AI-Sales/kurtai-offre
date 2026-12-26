@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon chef, la vidéo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ton frigo, un plat par soir, moins de gâchis. 42 secondes.">
+<meta property="og:title" content="Mon chef, la vidéo">
+<meta property="og:description" content="Ton frigo, un plat par soir, moins de gâchis. 42 secondes.">
+<meta property="og:image" content="https://kurt-ai-sales.github.io/kurtai-offre/mon-chef-video/affiche.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFCB3D">
+<style>
+@font-face{font-family:Sansita;src:url(sansita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Asap;src:url(asap.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#FFCB3D;color:#2E1038;font:17px/1.45 Asap,system-ui,sans-serif}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 16px 16px}
+.ecran{position:relative;width:min(100%,calc((100vh - 170px)*.5625));width:min(100%,calc((100svh - 170px)*.5625));min-width:min(100%,230px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#FFCB3D;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+video{display:block;width:100%;height:100%}
+#lire{position:absolute;inset:0;width:100%;border:0;background:rgba(46,16,56,.18);cursor:pointer;display:grid;place-items:center;padding:0}
+#lire[hidden]{display:none}
+#lire span{display:flex;align-items:center;gap:12px;background:#CF3820;color:#fff;font:700 19px/1 Asap,system-ui,sans-serif;padding:18px 26px;border-radius:14px}
+#lire svg{width:18px;height:20px;fill:currentColor}
+.contact{text-align:center}
+.contact a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:14px;background:#CF3820;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.contact p{margin:8px 0 0;color:#2E1038;font-size:15px;max-width:340px}
+button:focus-visible,a:focus-visible{outline:3px solid #2E1038;outline-offset:-5px}
+</style>
+</head>
+<body>
+<main>
+<div class="ecran">
+<video id="film" src="mon-chef.mp4" poster="affiche.jpg" playsinline preload="metadata" aria-label="Mon chef, 42 secondes"></video>
+<button id="lire" type="button" aria-label="Lancer la vidéo, 42 secondes"><span><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z"/></svg><b id="mot">Voir la vidéo</b></span></button>
+</div>
+<div class="contact"><a href="../mon-chef/">Essayer Mon chef</a><p>Dans cette version, tu coches tes aliments. La photo du frigo marche dans la version Claude.</p></div>
+</main>
+<script>
+{
+  const film = document.getElementById('film'), lire = document.getElementById('lire'), mot = document.getElementById('mot');
+  const montrer = (t) => { mot.textContent = t; lire.hidden = false; film.controls = false; };
+  lire.addEventListener('click', () => {
+    lire.hidden = true; film.controls = true;
+    const p = film.play(); if (p) p.catch(() => montrer('Lancer la vidéo'));
+  });
+  film.addEventListener('ended', () => montrer('Revoir'));
+}
+</script>
+</body>
+</html>

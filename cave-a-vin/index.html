@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cave à vin, la vidéo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ton plat, ton prix, et la bouteille à ouvrir ce soir. 31 secondes.">
+<meta property="og:title" content="Cave à vin, la vidéo">
+<meta property="og:description" content="Ton plat, ton prix, et la bouteille à ouvrir ce soir. 31 secondes.">
+<meta property="og:image" content="https://kurt-ai-sales.github.io/kurtai-offre/cave-a-vin/affiche.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10231B">
+<style>
+@font-face{font-family:Marcellus;src:url(marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cabin;src:url(cabin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#10231B;color:#F5F2E9;font:17px/1.45 Cabin,system-ui,sans-serif}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 16px 16px}
+.ecran{position:relative;width:min(100%,calc((100vh - 150px)*.5625));width:min(100%,calc((100svh - 150px)*.5625));min-width:min(100%,230px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#16382b;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+video{display:block;width:100%;height:100%}
+#lire{position:absolute;inset:0;width:100%;border:0;background:rgba(10,24,18,.28);cursor:pointer;display:grid;place-items:center;padding:0}
+#lire[hidden]{display:none}
+#lire span{display:flex;align-items:center;gap:12px;background:#B81C42;color:#fff;font:700 19px/1 Cabin,system-ui,sans-serif;padding:18px 26px;border-radius:14px}
+#lire svg{width:18px;height:20px;fill:currentColor}
+.contact{text-align:center}
+.contact a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:14px;background:#B81C42;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.contact p{margin:8px 0 0;color:#c4d0c8;font-size:16px}
+button:focus-visible,a:focus-visible{outline:3px solid #D8B04C;outline-offset:-5px}
+</style>
+</head>
+<body>
+<main>
+<div class="ecran">
+<video id="film" src="cave-a-vin.mp4" poster="affiche.jpg" playsinline preload="metadata" aria-label="Cave à vin, 31 secondes"></video>
+<button id="lire" type="button" aria-label="Lancer la vidéo, 31 secondes"><span><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z"/></svg><b id="mot">Voir la vidéo</b></span></button>
+</div>
+<div class="contact"><p>Ça t'intéresse ? Réponds au message où tu as reçu ce lien.</p></div>
+</main>
+<script>
+{
+  const film = document.getElementById('film'), lire = document.getElementById('lire'), mot = document.getElementById('mot');
+  const montrer = (t) => { mot.textContent = t; lire.hidden = false; film.controls = false; };
+  lire.addEventListener('click', () => {
+    lire.hidden = true; film.controls = true;
+    const p = film.play(); if (p) p.catch(() => montrer('Lancer la vidéo'));
+  });
+  film.addEventListener('ended', () => montrer('Revoir'));
+}
+</script>
+</body>
+</html>
